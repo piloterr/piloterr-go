@@ -2,6 +2,77 @@
 
 package piloterr
 
+// AbcnetauArticleParams holds the parameters of AbcnetauArticle (GET / POST /v2/abcnetau/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AbcnetauArticleParams struct {
+	// ABC News Australia article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AbcnetauArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AbcnetauSearchParams holds the parameters of AbcnetauSearch (GET / POST /v2/abcnetau/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AbcnetauSearchParams struct {
+	// Keyword, a ABC News Australia URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AbcnetauSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // AboutyouProductParams holds the parameters of AboutyouProduct (GET / POST /v2/aboutyou/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type AboutyouProductParams struct {
@@ -171,6 +242,287 @@ func (p *ActionSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ActuenvironnementArticleParams holds the parameters of ActuenvironnementArticle (GET / POST /v2/actuenvironnement/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ActuenvironnementArticleParams struct {
+	// Actu-Environnement article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ActuenvironnementArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ActuenvironnementSearchParams holds the parameters of ActuenvironnementSearch (GET / POST /v2/actuenvironnement/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ActuenvironnementSearchParams struct {
+	// Keyword, a Actu-Environnement URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ActuenvironnementSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AdidasProductParams holds the parameters of AdidasProduct (GET / POST /v2/adidas/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AdidasProductParams struct {
+	// adidas.fr product URL (/{slug}/{id}.html).
+	Query string `json:"query" api:"query,required"`
+	// Store. fr is adidas.fr. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AdidasProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AdidasSearchParams holds the parameters of AdidasSearch (GET / POST /v2/adidas/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AdidasSearchParams struct {
+	// Keyword or an adidas.fr search URL.
+	Query string `json:"query" api:"query,required"`
+	// Store. fr is the French adidas.fr store. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Page number, starting at 1. Overrides start on a search URL.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AdidasSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AeromotorsProductParams holds the parameters of AeromotorsProduct (GET / POST /v2/aeromotors/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AeromotorsProductParams struct {
+	// Full aeromotors.fi product URL. Example: https://aeromotors.fi/tuote/2990402/80303-fae Default: "https://aeromotors.fi/tuote/2990402/80303-fae".
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed part. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AeromotorsProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AeromotorsSearchParams holds the parameters of AeromotorsSearch (GET / POST /v2/aeromotors/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AeromotorsSearchParams struct {
+	// Parts keyword or an aeromotors.fi search URL. Example: bosch Default: "bosch".
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed parts. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AeromotorsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AidaSearchParams holds the parameters of AidaSearch (GET / POST /v2/aida/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AidaSearchParams struct {
+	// Optional. A finder URL on aida.de. Example: https://www.aida.de/finden?duration=1-5&sortCriteria=DepartureDate&sortDirection=Asc. Empty uses that short-cruise departure search.
+	Query *string `json:"query" api:"query"`
+	// Optional. Page number starting at 1. Replaces p on the finder URL. Defaults to 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AidaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -528,6 +880,77 @@ func (p *AliexpressStoreProductParams) params() []param {
 	return values
 }
 
+// AljazeeraArticleParams holds the parameters of AljazeeraArticle (GET / POST /v2/aljazeera/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AljazeeraArticleParams struct {
+	// Al Jazeera article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AljazeeraArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AljazeeraSearchParams holds the parameters of AljazeeraSearch (GET / POST /v2/aljazeera/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AljazeeraSearchParams struct {
+	// Keyword, a Al Jazeera URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AljazeeraSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // AllegroProductParams holds the parameters of AllegroProduct (GET / POST /v2/allegro/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type AllegroProductParams struct {
@@ -583,6 +1006,77 @@ func (p *AllegroSearchParams) params() []param {
 	values := make([]param, 0, 5)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AlmonitorArticleParams holds the parameters of AlmonitorArticle (GET / POST /v2/almonitor/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AlmonitorArticleParams struct {
+	// Al-Monitor article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AlmonitorArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AlmonitorSearchParams holds the parameters of AlmonitorSearch (GET / POST /v2/almonitor/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AlmonitorSearchParams struct {
+	// Keyword, a Al-Monitor URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AlmonitorSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -789,6 +1283,87 @@ func (p *ApartmentsSearchParams) params() []param {
 	return values
 }
 
+// ApoteaProductParams holds the parameters of ApoteaProduct (GET / POST /v2/apotea/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ApoteaProductParams struct {
+	// Full apotea.se product URL. Example: https://www.apotea.se/alvedon-filmdragerad-tablett-500-mg-20-st
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ApoteaProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ApoteaSearchParams holds the parameters of ApoteaSearch (GET / POST /v2/apotea/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ApoteaSearchParams struct {
+	// Keyword or a full apotea.se search URL. Example: alvedon
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Apotea renders one page, so page 2 is 404. Example: 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ApoteaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // ArgenpropPropertyParams holds the parameters of ArgenpropProperty (GET / POST /v2/argenprop/property).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type ArgenpropPropertyParams struct {
@@ -875,7 +1450,7 @@ func (p *ArgenpropSearchParams) params() []param {
 type ArgosProductParams struct {
 	// Argos product id or product URL.
 	Query string `json:"query" api:"query,required"`
-	// When true, return raw HTML.
+	// When true, return raw HTML as {"result": "..."}.
 	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -938,6 +1513,77 @@ func (p *ArgosSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ArstechnicaArticleParams holds the parameters of ArstechnicaArticle (GET / POST /v2/arstechnica/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ArstechnicaArticleParams struct {
+	// Ars Technica article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ArstechnicaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ArstechnicaSearchParams holds the parameters of ArstechnicaSearch (GET / POST /v2/arstechnica/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ArstechnicaSearchParams struct {
+	// Keyword, a Ars Technica URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ArstechnicaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -1022,6 +1668,168 @@ func (p *ArxivSearchParams) params() []param {
 	return values
 }
 
+// AsahiArticleParams holds the parameters of AsahiArticle (GET / POST /v2/asahi/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AsahiArticleParams struct {
+	// The Asahi Shimbun article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AsahiArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AsahiSearchParams holds the parameters of AsahiSearch (GET / POST /v2/asahi/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AsahiSearchParams struct {
+	// Keyword, a The Asahi Shimbun URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AsahiSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AsosProductParams holds the parameters of AsosProduct (GET / POST /v2/asos/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AsosProductParams struct {
+	// ASOS product URL (/prd/{id}) or a numeric product id.
+	Query string `json:"query" api:"query,required"`
+	// Store used when query is a numeric id. fr (default), gb, uk, es, de, au, dk, it, nl, pl, us, se. A full URL keeps its own store. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AsosProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AsosSearchParams holds the parameters of AsosSearch (GET / POST /v2/asos/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AsosSearchParams struct {
+	// Keyword or an ASOS search URL.
+	Query string `json:"query" api:"query,required"`
+	// Store. fr (default), es, de, au, dk, it, nl, pl, us, se. gb and uk are the UK store with no path prefix. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Page number, starting at 1. Overrides the page already present in a search URL.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AsosSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // AuchanProductParams holds the parameters of AuchanProduct (GET / POST /v2/auchan/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type AuchanProductParams struct {
@@ -1093,6 +1901,77 @@ func (p *AuchanSearchParams) params() []param {
 	return values
 }
 
+// AutoblogArticleParams holds the parameters of AutoblogArticle (GET / POST /v2/autoblog/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AutoblogArticleParams struct {
+	// Autoblog article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AutoblogArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// AutoblogSearchParams holds the parameters of AutoblogSearch (GET / POST /v2/autoblog/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type AutoblogSearchParams struct {
+	// Keyword, a Autoblog URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *AutoblogSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // AutodocProductParams holds the parameters of AutodocProduct (GET / POST /v2/autodoc/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type AutodocProductParams struct {
@@ -1133,7 +2012,7 @@ type AutodocProductRelatedParams struct {
 	Query string `json:"query" api:"query,required"`
 	// TecDoc maker id from compatibility.cars[] / compatibility.trucks[], e.g. 93 for RENAULT.
 	MakerID float64 `json:"maker_id" api:"maker_id,required"`
-	// Required. pkw (passenger cars) or lkw (commercial). Must match the compatibility row. Default: "pkw".
+	// Required. pkw (passenger cars) or lkw (commercial). Must match the compatibility row.
 	VehicleType string `json:"vehicle_type" api:"vehicle_type,required"`
 	// Required maker label from compatibility, e.g. RENAULT. Used to parse vehicle lines.
 	MakerName string `json:"maker_name" api:"maker_name,required"`
@@ -1496,6 +2375,219 @@ func (p *AutotraderSearchParams) params() []param {
 	return values
 }
 
+// BbcArticleParams holds the parameters of BbcArticle (GET / POST /v2/bbc/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BbcArticleParams struct {
+	// BBC article URL from search, for example https://www.bbc.com/news/articles/cmkgk17zkgqeo.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BbcArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BbcSearchParams holds the parameters of BbcSearch (GET / POST /v2/bbc/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BbcSearchParams struct {
+	// Keyword, a BBC section URL, or empty for the BBC News front.
+	Query *string `json:"query" api:"query"`
+	// Page number for a keyword search. Starts at 1. Example: 2. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BbcSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BellingcatArticleParams holds the parameters of BellingcatArticle (GET / POST /v2/bellingcat/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BellingcatArticleParams struct {
+	// Bellingcat article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BellingcatArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BellingcatSearchParams holds the parameters of BellingcatSearch (GET / POST /v2/bellingcat/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BellingcatSearchParams struct {
+	// Keyword, a Bellingcat URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BellingcatSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BenzingaArticleParams holds the parameters of BenzingaArticle (GET / POST /v2/benzinga/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BenzingaArticleParams struct {
+	// Benzinga article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BenzingaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BenzingaSearchParams holds the parameters of BenzingaSearch (GET / POST /v2/benzinga/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BenzingaSearchParams struct {
+	// Keyword, a Benzinga URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BenzingaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // BestbuyProductParams holds the parameters of BestbuyProduct (GET / POST /v2/bestbuy/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type BestbuyProductParams struct {
@@ -1630,6 +2722,143 @@ func (p *BestbuySearchParams) params() []param {
 	return values
 }
 
+// BetalistSearchParams holds the parameters of BetalistSearch (GET / POST /v2/betalist/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BetalistSearchParams struct {
+	// A keyword or a BetaList listing URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BetalistSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BetalistStartupParams holds the parameters of BetalistStartup (GET / POST /v2/betalist/startup).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BetalistStartupParams struct {
+	// A BetaList startup slug or profile URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BetalistStartupParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BfmtvArticleParams holds the parameters of BfmtvArticle (GET / POST /v2/bfmtv/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BfmtvArticleParams struct {
+	// BFM Économie article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BfmtvArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BfmtvSearchParams holds the parameters of BfmtvSearch (GET / POST /v2/bfmtv/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BfmtvSearchParams struct {
+	// Keyword, a BFM Économie URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BfmtvSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // BhphotovideoProductParams holds the parameters of BhphotovideoProduct (GET / POST /v2/bhphotovideo/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type BhphotovideoProductParams struct {
@@ -1711,6 +2940,239 @@ func (p *BhphotovideoSearchParams) params() []param {
 	return values
 }
 
+// BigmatProductParams holds the parameters of BigmatProduct (GET / POST /v2/bigmat/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BigmatProductParams struct {
+	// Full product URL on a BigMat country site
+	Query string `json:"query" api:"query,required"`
+	// Ignored when query is a URL. The country is read from the host.
+	Region *string `json:"region" api:"region"`
+	// Return the page HTML on crawled sites. Spain and Portugal return 400.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BigmatProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BigmatSearchParams holds the parameters of BigmatSearch (GET / POST /v2/bigmat/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BigmatSearchParams struct {
+	// Product keyword. Example: ciment
+	Query string `json:"query" api:"query,required"`
+	// fr, be, it, es, pt, or cz. Default fr. Default: "fr".
+	Region *string `json:"region" api:"region"`
+	// Page number, starting at 1. Spain and Portugal return 20 products per page and publish total_results.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML on crawled sites. Spain and Portugal return 400.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BigmatSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BildArticleParams holds the parameters of BildArticle (GET / POST /v2/bild/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BildArticleParams struct {
+	// Bild article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BildArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BildSearchParams holds the parameters of BildSearch (GET / POST /v2/bild/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BildSearchParams struct {
+	// Keyword, a Bild URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BildSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BillboardArticleParams holds the parameters of BillboardArticle (GET / POST /v2/billboard/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BillboardArticleParams struct {
+	// Billboard article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BillboardArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BillboardSearchParams holds the parameters of BillboardSearch (GET / POST /v2/billboard/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BillboardSearchParams struct {
+	// Keyword, a Billboard URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BillboardSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // BingSearchParams holds the parameters of BingSearch (GET / POST /v2/bing/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type BingSearchParams struct {
@@ -1766,6 +3228,77 @@ func (p *BingSearchParams) params() []param {
 	}
 	if p.Cc != nil {
 		values = append(values, param{"cc", *p.Cc})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BiopharmadiveArticleParams holds the parameters of BiopharmadiveArticle (GET / POST /v2/biopharmadive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BiopharmadiveArticleParams struct {
+	// BioPharma Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BiopharmadiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BiopharmadiveSearchParams holds the parameters of BiopharmadiveSearch (GET / POST /v2/biopharmadive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BiopharmadiveSearchParams struct {
+	// Keyword, a BioPharma Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BiopharmadiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -1851,6 +3384,310 @@ func (p *BitibaSearchParams) params() []param {
 	}
 	if p.Region != nil {
 		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BlandAdParams holds the parameters of BlandAd (GET / POST /v2/bland/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BlandAdParams struct {
+	// Full bland.is ad URL. Example: https://www.bland.is/til-solu/raftaeki/simar-og-fylgihlutir/iphone-17/5307471/
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed object
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BlandAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BlandSearchParams holds the parameters of BlandSearch (GET / POST /v2/bland/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BlandSearchParams struct {
+	// Keyword or a bland.is search URL. Example: iphone
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed object
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BlandSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BleacherreportArticleParams holds the parameters of BleacherreportArticle (GET / POST /v2/bleacherreport/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BleacherreportArticleParams struct {
+	// Bleacher Report article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BleacherreportArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BleacherreportSearchParams holds the parameters of BleacherreportSearch (GET / POST /v2/bleacherreport/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BleacherreportSearchParams struct {
+	// Keyword, a Bleacher Report URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BleacherreportSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BleepingcomputerArticleParams holds the parameters of BleepingcomputerArticle (GET / POST /v2/bleepingcomputer/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BleepingcomputerArticleParams struct {
+	// BleepingComputer article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BleepingcomputerArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BleepingcomputerSearchParams holds the parameters of BleepingcomputerSearch (GET / POST /v2/bleepingcomputer/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BleepingcomputerSearchParams struct {
+	// Keyword, a BleepingComputer URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BleepingcomputerSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BlocketAdParams holds the parameters of BlocketAd (GET / POST /v2/blocket/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BlocketAdParams struct {
+	// Full ad URL. Example: https://www.blocket.se/recommerce/forsale/item/28139555
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed ad
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BlocketAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BlocketSearchParams holds the parameters of BlocketSearch (GET / POST /v2/blocket/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BlocketSearchParams struct {
+	// Keyword or a full results URL. Example: cykel
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BlocketSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -1961,6 +3798,646 @@ func (p *BolSearchParams) params() []param {
 	return values
 }
 
+// BookingAttractionInfoParams holds the parameters of BookingAttractionInfo (GET / POST /v2/booking/attraction/info).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingAttractionInfoParams struct {
+	// Required. Attraction URL under /attractions/, not a search-results URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default USD.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingAttractionInfoParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 8)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingAttractionSearchParams holds the parameters of BookingAttractionSearch (GET / POST /v2/booking/attraction/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingAttractionSearchParams struct {
+	// Required. City name or attractions search URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default USD.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingAttractionSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 9)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingCarSearchParams holds the parameters of BookingCarSearch (GET / POST /v2/booking/car/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingCarSearchParams struct {
+	// Required. City name or a Booking cars URL. The value sent is the city or the page URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Send only together with drop_off.
+	PickUp *string `json:"pick_up" api:"pick_up"`
+	// Optional. Required only when pick_up is set, and it must be after pick_up.
+	DropOff *string `json:"drop_off" api:"drop_off"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default USD.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingCarSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 11)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.PickUp != nil {
+		values = append(values, param{"pick_up", *p.PickUp})
+	}
+	if p.DropOff != nil {
+		values = append(values, param{"drop_off", *p.DropOff})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingDestinationCountriesParams holds the parameters of BookingDestinationCountries (GET / POST /v2/booking/destination/countries).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingDestinationCountriesParams struct {
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingDestinationCountriesParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingDestinationInfoParams holds the parameters of BookingDestinationInfo (GET / POST /v2/booking/destination/info).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingDestinationInfoParams struct {
+	// Required. Country, region, city, district, landmark or airport URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingDestinationInfoParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 8)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingFlightSearchParams holds the parameters of BookingFlightSearch (GET / POST /v2/booking/flight/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingFlightSearchParams struct {
+	// Required. IATA pair, or a Booking flights URL. The value sent is the code or the page URL, not an API URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. YYYY-MM-DD. Omit it: the route page still returns fares. If both dates are set, return_date must be after depart.
+	Depart *string `json:"depart" api:"depart"`
+	// Optional. YYYY-MM-DD. Omit it for the route fares or a one-way hint. Must be after depart when both are set.
+	ReturnDate *string `json:"return_date" api:"return_date"`
+	// Optional. Default 1. Default: 1.
+	Adults *float64 `json:"adults" api:"adults"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default USD.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingFlightSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 12)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Depart != nil {
+		values = append(values, param{"depart", *p.Depart})
+	}
+	if p.ReturnDate != nil {
+		values = append(values, param{"return_date", *p.ReturnDate})
+	}
+	if p.Adults != nil {
+		values = append(values, param{"adults", *p.Adults})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingHotelInfoParams holds the parameters of BookingHotelInfo (GET / POST /v2/booking/hotel/info).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingHotelInfoParams struct {
+	// Required. Full https://www.booking.com/hotel/{country}/{slug} URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Optional. Send only together with check_out.
+	CheckIn *string `json:"check_in" api:"check_in"`
+	// Optional. Required only when check_in is set.
+	CheckOut *string `json:"check_out" api:"check_out"`
+	// Optional. Default 2. Default: 2.
+	Adults *float64 `json:"adults" api:"adults"`
+	// Optional. Default 0. Default: 0.
+	Children *float64 `json:"children" api:"children"`
+	// Optional.
+	ChildrenAges *string `json:"children_ages" api:"children_ages"`
+	// Optional. Default 1. Default: 1.
+	Rooms *float64 `json:"rooms" api:"rooms"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default USD.
+	Currency *string `json:"currency" api:"currency"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingHotelInfoParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 14)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.CheckIn != nil {
+		values = append(values, param{"check_in", *p.CheckIn})
+	}
+	if p.CheckOut != nil {
+		values = append(values, param{"check_out", *p.CheckOut})
+	}
+	if p.Adults != nil {
+		values = append(values, param{"adults", *p.Adults})
+	}
+	if p.Children != nil {
+		values = append(values, param{"children", *p.Children})
+	}
+	if p.ChildrenAges != nil {
+		values = append(values, param{"children_ages", *p.ChildrenAges})
+	}
+	if p.Rooms != nil {
+		values = append(values, param{"rooms", *p.Rooms})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingHotelReviewsParams holds the parameters of BookingHotelReviews (GET / POST /v2/booking/hotel/reviews).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingHotelReviewsParams struct {
+	// Required. Hotel URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingHotelReviewsParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 8)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingHotelSearchParams holds the parameters of BookingHotelSearch (GET / POST /v2/booking/hotel/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingHotelSearchParams struct {
+	// Required. City name such as Paris, or a Booking city or search URL. A hotel page URL belongs on hotel info.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Optional. YYYY-MM-DD. Send it only together with check_out, otherwise the API returns 400.
+	CheckIn *string `json:"check_in" api:"check_in"`
+	// Optional. YYYY-MM-DD. Required only when check_in is set, and it must be after check_in.
+	CheckOut *string `json:"check_out" api:"check_out"`
+	// Optional. Default 2. Default: 2.
+	Adults *float64 `json:"adults" api:"adults"`
+	// Optional. Default 0. Default: 0.
+	Children *float64 `json:"children" api:"children"`
+	// Optional. One age per child. If children is set and this is empty, each child is 8.
+	ChildrenAges *string `json:"children_ages" api:"children_ages"`
+	// Optional. Default 1. Default: 1.
+	Rooms *float64 `json:"rooms" api:"rooms"`
+	// Optional. Default en-gb. Unknown code returns 400.
+	Language *string `json:"language" api:"language"`
+	// Optional. Default USD. Must be 3 letters or the API returns 400.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. 0 to 10.
+	MinScore *string `json:"min_score" api:"min_score"`
+	// Optional. 1-5 or any.
+	Stars *string `json:"stars" api:"stars"`
+	// Optional. hotels, apartments, hostels, villas, resorts, holiday homes.
+	PropertyType *string `json:"property_type" api:"property_type"`
+	// Optional. price, review_score, distance, class.
+	SortBy *string `json:"sort_by" api:"sort_by"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingHotelSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 19)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.CheckIn != nil {
+		values = append(values, param{"check_in", *p.CheckIn})
+	}
+	if p.CheckOut != nil {
+		values = append(values, param{"check_out", *p.CheckOut})
+	}
+	if p.Adults != nil {
+		values = append(values, param{"adults", *p.Adults})
+	}
+	if p.Children != nil {
+		values = append(values, param{"children", *p.Children})
+	}
+	if p.ChildrenAges != nil {
+		values = append(values, param{"children_ages", *p.ChildrenAges})
+	}
+	if p.Rooms != nil {
+		values = append(values, param{"rooms", *p.Rooms})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.MinScore != nil {
+		values = append(values, param{"min_score", *p.MinScore})
+	}
+	if p.Stars != nil {
+		values = append(values, param{"stars", *p.Stars})
+	}
+	if p.PropertyType != nil {
+		values = append(values, param{"property_type", *p.PropertyType})
+	}
+	if p.SortBy != nil {
+		values = append(values, param{"sort_by", *p.SortBy})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BookingLocationSearchParams holds the parameters of BookingLocationSearch (GET / POST /v2/booking/location/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BookingLocationSearchParams struct {
+	// Required. Place name or a Booking URL. A city URL is read as the place name.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Default en-gb.
+	Language *string `json:"language" api:"language"`
+	// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+	Country *string `json:"country" api:"country"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BookingLocationSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // BoulangerProductParams holds the parameters of BoulangerProduct (GET / POST /v2/boulanger/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type BoulangerProductParams struct {
@@ -2042,6 +4519,148 @@ func (p *BoulangerSearchParams) params() []param {
 	return values
 }
 
+// BoursierArticleParams holds the parameters of BoursierArticle (GET / POST /v2/boursier/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BoursierArticleParams struct {
+	// Boursier.com article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BoursierArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BoursierSearchParams holds the parameters of BoursierSearch (GET / POST /v2/boursier/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BoursierSearchParams struct {
+	// Keyword, a Boursier.com URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BoursierSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BoursoramaArticleParams holds the parameters of BoursoramaArticle (GET / POST /v2/boursorama/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BoursoramaArticleParams struct {
+	// Boursorama article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BoursoramaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BoursoramaSearchParams holds the parameters of BoursoramaSearch (GET / POST /v2/boursorama/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BoursoramaSearchParams struct {
+	// Keyword, a Boursorama URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BoursoramaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // BraveSearchParams holds the parameters of BraveSearch (GET / POST /v2/brave/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type BraveSearchParams struct {
@@ -2049,10 +4668,6 @@ type BraveSearchParams struct {
 	Query string `json:"query" api:"query,required"`
 	// Page number of results to retrieve. Used for pagination. Default: 1.
 	Page *float64 `json:"page" api:"page"`
-	// Country code, for example us, fr, gb, de. Default: "us".
-	Gl *string `json:"gl" api:"gl"`
-	// Language code, for example en, fr, de. Default: "en".
-	Hl *string `json:"hl" api:"hl"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
 	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
@@ -2065,18 +4680,250 @@ func (p *BraveSearchParams) params() []param {
 	if p == nil {
 		return nil
 	}
-	values := make([]param, 0, 7)
+	values := make([]param, 0, 5)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
 	}
-	if p.Gl != nil {
-		values = append(values, param{"gl", *p.Gl})
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
 	}
-	if p.Hl != nil {
-		values = append(values, param{"hl", *p.Hl})
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BreakingdefenseArticleParams holds the parameters of BreakingdefenseArticle (GET / POST /v2/breakingdefense/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BreakingdefenseArticleParams struct {
+	// Breaking Defense article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BreakingdefenseArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BreakingdefenseSearchParams holds the parameters of BreakingdefenseSearch (GET / POST /v2/breakingdefense/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BreakingdefenseSearchParams struct {
+	// Keyword, a Breaking Defense URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BreakingdefenseSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BricklinkProductParams holds the parameters of BricklinkProduct (GET / POST /v2/bricklink/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BricklinkProductParams struct {
+	// Catalog URL or an item number such as 75192-1.
+	Query string `json:"query" api:"query,required"`
+	// Return the catalog HTML instead of the parsed item. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BricklinkProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BricklinkSearchParams holds the parameters of BricklinkSearch (GET / POST /v2/bricklink/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BricklinkSearchParams struct {
+	// Keyword or a BrickLink search URL.
+	Query string `json:"query" api:"query,required"`
+	// set, part, minifig, book, gear, instruction, or box.
+	ItemType *string `json:"item_type" api:"item_type"`
+	// Page number, starting at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Return the fetched body instead of the parsed listing. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BricklinkSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ItemType != nil {
+		values = append(values, param{"item_type", *p.ItemType})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BrickwatchSearchParams holds the parameters of BrickwatchSearch (GET / POST /v2/brickwatch/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BrickwatchSearchParams struct {
+	// Keyword or an en-FR Brickwatch search URL.
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BrickwatchSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BrickwatchSetParams holds the parameters of BrickwatchSet (GET / POST /v2/brickwatch/set).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BrickwatchSetParams struct {
+	// en-FR Brickwatch set URL.
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed set. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BrickwatchSetParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -2219,6 +5066,348 @@ func (p *BricoramaSearchParams) params() []param {
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BusinessinsiderArticleParams holds the parameters of BusinessinsiderArticle (GET / POST /v2/businessinsider/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BusinessinsiderArticleParams struct {
+	// Business Insider article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BusinessinsiderArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// BusinessinsiderSearchParams holds the parameters of BusinessinsiderSearch (GET / POST /v2/businessinsider/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type BusinessinsiderSearchParams struct {
+	// Keyword, a Business Insider URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *BusinessinsiderSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CanarymediaArticleParams holds the parameters of CanarymediaArticle (GET / POST /v2/canarymedia/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CanarymediaArticleParams struct {
+	// Canary Media article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CanarymediaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CanarymediaSearchParams holds the parameters of CanarymediaSearch (GET / POST /v2/canarymedia/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CanarymediaSearchParams struct {
+	// Keyword, a Canary Media URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CanarymediaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CapitalArticleParams holds the parameters of CapitalArticle (GET / POST /v2/capital/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CapitalArticleParams struct {
+	// Capital article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CapitalArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CapitalSearchParams holds the parameters of CapitalSearch (GET / POST /v2/capital/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CapitalSearchParams struct {
+	// Keyword, a Capital URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CapitalSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CapterraReviewsParams holds the parameters of CapterraReviews (GET / POST /v2/capterra/reviews).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CapterraReviewsParams struct {
+	// Product URL or numeric product id.
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed reviews
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CapterraReviewsParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CapterraSearchParams holds the parameters of CapterraSearch (GET / POST /v2/capterra/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CapterraSearchParams struct {
+	// Category slug or category URL. Example: project-management-software
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CapterraSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CarnivalSearchParams holds the parameters of CarnivalSearch (GET / POST /v2/carnival/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CarnivalSearchParams struct {
+	// Carnival cruise search URL. Empty loads https://www.carnival.com/cruise-search. Filter query params such as dest and port are kept.
+	Query *string `json:"query" api:"query"`
+	// Page number. Only page 1 is a rendered document. A higher page returns 404.
+	Page *float64 `json:"page" api:"page"`
+	// When true, return the rendered HTML as {"result": "..."} instead of JSON.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CarnivalSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -2412,11 +5601,157 @@ func (p *CastoramaSearchParams) params() []param {
 	return values
 }
 
+// CbsnewsArticleParams holds the parameters of CbsnewsArticle (GET / POST /v2/cbsnews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CbsnewsArticleParams struct {
+	// CBS News article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CbsnewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CbsnewsSearchParams holds the parameters of CbsnewsSearch (GET / POST /v2/cbsnews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CbsnewsSearchParams struct {
+	// Keyword, a CBS News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CbsnewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CbssportsArticleParams holds the parameters of CbssportsArticle (GET / POST /v2/cbssports/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CbssportsArticleParams struct {
+	// CBS Sports article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CbssportsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CbssportsSearchParams holds the parameters of CbssportsSearch (GET / POST /v2/cbssports/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CbssportsSearchParams struct {
+	// Keyword, a CBS Sports URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CbssportsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // CdiscountProductParams holds the parameters of CdiscountProduct (GET / POST /v2/cdiscount/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type CdiscountProductParams struct {
-	// Full Cdiscount product page URL.
+	// Cdiscount product page URL, a dp.aspx?sku= URL, or the sku itself.
 	Query string `json:"query" api:"query,required"`
+	// Short product name used in the Cdiscount sku, such as geb. Sent with ean.
+	Name *string `json:"name" api:"name"`
+	// EAN barcode. With name, the scraper calls https://www.cdiscount.com/dp.aspx?sku={name}{ean}.
+	Ean *string `json:"ean" api:"ean"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
 	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
@@ -2429,9 +5764,15 @@ func (p *CdiscountProductParams) params() []param {
 	if p == nil {
 		return nil
 	}
-	values := make([]param, 0, 4)
+	values := make([]param, 0, 6)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Name != nil {
+		values = append(values, param{"name", *p.Name})
+	}
+	if p.Ean != nil {
+		values = append(values, param{"ean", *p.Ean})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -2511,6 +5852,54 @@ func (p *CdiscountSearchParams) params() []param {
 	return values
 }
 
+// CelebritycruisesSearchParams holds the parameters of CelebritycruisesSearch (GET / POST /v2/celebritycruises/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CelebritycruisesSearchParams struct {
+	// A Celebrity Cruises listing URL, or a filter such as destination:CARIB. Empty returns 400. A URL on another host returns 400. A keyword such as Bahamas keeps only cards whose title, ship, departure port, or ports mention that word. The listing page itself ignores search=.
+	Query string `json:"query" api:"query,required"`
+	// Result page. The listing renders the first batch, so 1 is the only page that returns sailings. Any other positive page returns 404. Zero or a negative value returns 400.
+	Page *float64 `json:"page" api:"page"`
+	// Market for the listing. en_US is the United States listing and the default. en_AU, en_CA, en_GB, en_IE, and nl_NL switch country and currency on www.celebritycruises.com. An unknown value returns 400. A URL that already sets country, or a path such as /aus/en/cruises, is left as given. Default: "en…
+	Locale *string `json:"locale" api:"locale"`
+	// Return the rendered HTML instead of the parsed sailings.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CelebritycruisesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // CentrisPropertyParams holds the parameters of CentrisProperty (GET / POST /v2/centris/property).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type CentrisPropertyParams struct {
@@ -2574,6 +5963,219 @@ func (p *CentrisSearchParams) params() []param {
 	}
 	if p.Language != nil {
 		values = append(values, param{"language", *p.Language})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CfnewsimmoArticleParams holds the parameters of CfnewsimmoArticle (GET / POST /v2/cfnewsimmo/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CfnewsimmoArticleParams struct {
+	// CFNEWS Immo article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CfnewsimmoArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CfnewsimmoSearchParams holds the parameters of CfnewsimmoSearch (GET / POST /v2/cfnewsimmo/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CfnewsimmoSearchParams struct {
+	// Keyword or a CFNEWS Immo URL.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CfnewsimmoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CfodiveArticleParams holds the parameters of CfodiveArticle (GET / POST /v2/cfodive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CfodiveArticleParams struct {
+	// CFO Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CfodiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CfodiveSearchParams holds the parameters of CfodiveSearch (GET / POST /v2/cfodive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CfodiveSearchParams struct {
+	// Keyword, a CFO Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CfodiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ChallengesArticleParams holds the parameters of ChallengesArticle (GET / POST /v2/challenges/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ChallengesArticleParams struct {
+	// Challenges article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ChallengesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ChallengesSearchParams holds the parameters of ChallengesSearch (GET / POST /v2/challenges/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ChallengesSearchParams struct {
+	// Keyword, a Challenges URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ChallengesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -2678,6 +6280,268 @@ func (p *ChewySearchParams) params() []param {
 	return values
 }
 
+// Chrono24ProductParams holds the parameters of Chrono24Product (GET / POST /v2/chrono24/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Chrono24ProductParams struct {
+	// Chrono24 listing URL containing --id.
+	Query string `json:"query" api:"query,required"`
+	// Return the rendered HTML instead of the parsed listing. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Chrono24ProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Chrono24SearchParams holds the parameters of Chrono24Search (GET / POST /v2/chrono24/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Chrono24SearchParams struct {
+	// Keyword.
+	Query *string `json:"query" api:"query"`
+	// Page, starting at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// 30, 60, or 120. Default: 60.
+	PageSize *float64 `json:"page_size" api:"page_size"`
+	// relevance, price_asc, price_desc, age_desc, or age_asc. Default: "relevance".
+	SortBy *string `json:"sort_by" api:"sort_by"`
+	// USD, EUR, or GBP. Default: "USD".
+	Currency *string `json:"currency" api:"currency"`
+	// Chrono24 locale, for example en_US or fr_FR. Default: "en_US".
+	Language *string `json:"language" api:"language"`
+	// Maximum listing age in days. 0 means no limit. Default: 0.
+	MaxAgeInDays *float64 `json:"max_age_in_days" api:"max_age_in_days"`
+	// Brand label or id. Comma-separated for several.
+	Manufacturer *string `json:"manufacturer" api:"manufacturer"`
+	// Model label or id. Submariner sends ids 1 and 838.
+	Model *string `json:"model" api:"model"`
+	// Reference added to the keyword.
+	ReferenceNumber *string `json:"reference_number" api:"reference_number"`
+	// Case material label or id.
+	CaseMaterial *string `json:"case_material" api:"case_material"`
+	// Case diameter label or id.
+	CaseDiameter *string `json:"case_diameter" api:"case_diameter"`
+	// Dial color label or id.
+	DialColor *string `json:"dial_color" api:"dial_color"`
+	// Bracelet material label or id.
+	BraceletMaterial *string `json:"bracelet_material" api:"bracelet_material"`
+	// Bracelet color label or id.
+	BraceletColor *string `json:"bracelet_color" api:"bracelet_color"`
+	// Clasp material label or id.
+	ClaspMaterial *string `json:"clasp_material" api:"clasp_material"`
+	// Style label or id.
+	Styles *string `json:"styles" api:"styles"`
+	// Other attribute label or id.
+	OtherAttributes *string `json:"other_attributes" api:"other_attributes"`
+	// Specials label or id.
+	Specials *string `json:"specials" api:"specials"`
+	// used or new, or the Chrono24 id.
+	UsedOrNew *string `json:"used_or_new" api:"used_or_new"`
+	// Year, or several years separated by commas.
+	Year *string `json:"year" api:"year"`
+	// Seller country code or label.
+	Country *string `json:"country" api:"country"`
+	// Minimum price in the selected currency.
+	PriceFrom *string `json:"price_from" api:"price_from"`
+	// Maximum price in the selected currency.
+	PriceTo *string `json:"price_to" api:"price_to"`
+	// Return the rendered HTML instead of the parsed object. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Chrono24SearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 28)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.PageSize != nil {
+		values = append(values, param{"page_size", *p.PageSize})
+	}
+	if p.SortBy != nil {
+		values = append(values, param{"sort_by", *p.SortBy})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.MaxAgeInDays != nil {
+		values = append(values, param{"max_age_in_days", *p.MaxAgeInDays})
+	}
+	if p.Manufacturer != nil {
+		values = append(values, param{"manufacturer", *p.Manufacturer})
+	}
+	if p.Model != nil {
+		values = append(values, param{"model", *p.Model})
+	}
+	if p.ReferenceNumber != nil {
+		values = append(values, param{"reference_number", *p.ReferenceNumber})
+	}
+	if p.CaseMaterial != nil {
+		values = append(values, param{"case_material", *p.CaseMaterial})
+	}
+	if p.CaseDiameter != nil {
+		values = append(values, param{"case_diameter", *p.CaseDiameter})
+	}
+	if p.DialColor != nil {
+		values = append(values, param{"dial_color", *p.DialColor})
+	}
+	if p.BraceletMaterial != nil {
+		values = append(values, param{"bracelet_material", *p.BraceletMaterial})
+	}
+	if p.BraceletColor != nil {
+		values = append(values, param{"bracelet_color", *p.BraceletColor})
+	}
+	if p.ClaspMaterial != nil {
+		values = append(values, param{"clasp_material", *p.ClaspMaterial})
+	}
+	if p.Styles != nil {
+		values = append(values, param{"styles", *p.Styles})
+	}
+	if p.OtherAttributes != nil {
+		values = append(values, param{"other_attributes", *p.OtherAttributes})
+	}
+	if p.Specials != nil {
+		values = append(values, param{"specials", *p.Specials})
+	}
+	if p.UsedOrNew != nil {
+		values = append(values, param{"used_or_new", *p.UsedOrNew})
+	}
+	if p.Year != nil {
+		values = append(values, param{"year", *p.Year})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.PriceFrom != nil {
+		values = append(values, param{"price_from", *p.PriceFrom})
+	}
+	if p.PriceTo != nil {
+		values = append(values, param{"price_to", *p.PriceTo})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ClarinArticleParams holds the parameters of ClarinArticle (GET / POST /v2/clarin/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ClarinArticleParams struct {
+	// Clarín article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ClarinArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ClarinSearchParams holds the parameters of ClarinSearch (GET / POST /v2/clarin/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ClarinSearchParams struct {
+	// Keyword, a Clarín URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ClarinSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // ClearedjobsJobParams holds the parameters of ClearedjobsJob (GET / POST /v2/clearedjobs/job).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type ClearedjobsJobParams struct {
@@ -2733,6 +6597,361 @@ func (p *ClearedjobsSearchParams) params() []param {
 	values := make([]param, 0, 5)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ClimatehomeArticleParams holds the parameters of ClimatehomeArticle (GET / POST /v2/climatehome/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ClimatehomeArticleParams struct {
+	// Climate Home News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ClimatehomeArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ClimatehomeSearchParams holds the parameters of ClimatehomeSearch (GET / POST /v2/climatehome/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ClimatehomeSearchParams struct {
+	// Keyword, a Climate Home News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ClimatehomeSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CnaArticleParams holds the parameters of CnaArticle (GET / POST /v2/cna/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CnaArticleParams struct {
+	// CNA article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CnaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CnaSearchParams holds the parameters of CnaSearch (GET / POST /v2/cna/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CnaSearchParams struct {
+	// Keyword, a CNA URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CnaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CnbcArticleParams holds the parameters of CnbcArticle (GET / POST /v2/cnbc/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CnbcArticleParams struct {
+	// CNBC article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CnbcArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CnbcSearchParams holds the parameters of CnbcSearch (GET / POST /v2/cnbc/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CnbcSearchParams struct {
+	// Keyword, a CNBC URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CnbcSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CnnArticleParams holds the parameters of CnnArticle (GET / POST /v2/cnn/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CnnArticleParams struct {
+	// CNN article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CnnArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CnnSearchParams holds the parameters of CnnSearch (GET / POST /v2/cnn/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CnnSearchParams struct {
+	// Keyword, a CNN URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CnnSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CointelegraphArticleParams holds the parameters of CointelegraphArticle (GET / POST /v2/cointelegraph/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CointelegraphArticleParams struct {
+	// Cointelegraph article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CointelegraphArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CointelegraphSearchParams holds the parameters of CointelegraphSearch (GET / POST /v2/cointelegraph/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CointelegraphSearchParams struct {
+	// Keyword or a Cointelegraph URL.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CointelegraphSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -2863,6 +7082,87 @@ func (p *CoolblueSearchParams) params() []param {
 	return values
 }
 
+// CoolshopProductParams holds the parameters of CoolshopProduct (GET / POST /v2/coolshop/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CoolshopProductParams struct {
+	// Full coolshop.is product URL. Example: https://www.coolshop.is/vara/lego-lego-iconic-festive-gingerbread-house-40809/23T87K/
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CoolshopProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CoolshopSearchParams holds the parameters of CoolshopSearch (GET / POST /v2/coolshop/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CoolshopSearchParams struct {
+	// Product keywords or a coolshop.is search URL. Example: lego
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. The shop returns the first screen. Example: 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CoolshopSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // CopartLotParams holds the parameters of CopartLot (GET / POST /v2/copart/lot).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type CopartLotParams struct {
@@ -2935,6 +7235,125 @@ func (p *CopartSearchParams) params() []param {
 	}
 	if p.Region != nil {
 		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CorriereArticleParams holds the parameters of CorriereArticle (GET / POST /v2/corriere/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CorriereArticleParams struct {
+	// Corriere della Sera article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CorriereArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CorriereSearchParams holds the parameters of CorriereSearch (GET / POST /v2/corriere/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CorriereSearchParams struct {
+	// Keyword, a Corriere della Sera URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CorriereSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CostacrociereSearchParams holds the parameters of CostacrociereSearch (GET / POST /v2/costacrociere/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CostacrociereSearchParams struct {
+	// Optional. A keyword such as Savona or Southampton, or a listing URL on costacrociere.it. A port name prefers the embark port. If that market has no departure from the port, the match can be a call. The UK index has no Southampton embarkation, so Southampton matches the call at Southampton | London…
+	Query *string `json:"query" api:"query"`
+	// Market index. One of de_AT, de_DE, en_GB, en_US, es_ES, fr_FR, it_IT, nl_NL. Default it_IT. Default: "it_IT".
+	Locale *string `json:"locale" api:"locale"`
+	// Page number, starting at 1. Each page has 20 sailings. Below 1 returns 400. Past the last page returns 404.
+	Page *float64 `json:"page" api:"page"`
+	// Return the index payload instead of the parsed sailings.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CostacrociereSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -3032,6 +7451,143 @@ func (p *CostcoSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CourthousenewsArticleParams holds the parameters of CourthousenewsArticle (GET / POST /v2/courthousenews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CourthousenewsArticleParams struct {
+	// Courthouse News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CourthousenewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CourthousenewsSearchParams holds the parameters of CourthousenewsSearch (GET / POST /v2/courthousenews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CourthousenewsSearchParams struct {
+	// Keyword, a Courthouse News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CourthousenewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CraigslistAdParams holds the parameters of CraigslistAd (GET / POST /v2/craigslist/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CraigslistAdParams struct {
+	// Craigslist ad URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CraigslistAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CraigslistSearchParams holds the parameters of CraigslistSearch (GET / POST /v2/craigslist/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CraigslistSearchParams struct {
+	// Keyword or a Craigslist search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CraigslistSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -3152,7 +7708,7 @@ func (p *CrunchbaseFundingRoundParams) params() []param {
 // CrunchbaseFundingRoundsParams holds the parameters of CrunchbaseFundingRounds (GET / POST /v2/crunchbase/funding_rounds).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type CrunchbaseFundingRoundsParams struct {
-	// Filter funding rounds announced within the last N days. Default: 1.
+	// Filter funding rounds announced within the last N days. Default: 0.
 	DaysSinceAnnouncement *float64 `json:"days_since_announcement" api:"days_since_announcement"`
 	// Filter by funding round type. Accepted values:
 	InvestmentType *string `json:"investment_type" api:"investment_type"`
@@ -3334,6 +7890,442 @@ func (p *CulturaSearchParams) params() []param {
 	return values
 }
 
+// CyberscoopArticleParams holds the parameters of CyberscoopArticle (GET / POST /v2/cyberscoop/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CyberscoopArticleParams struct {
+	// CyberScoop article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CyberscoopArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CyberscoopSearchParams holds the parameters of CyberscoopSearch (GET / POST /v2/cyberscoop/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CyberscoopSearchParams struct {
+	// Keyword, a CyberScoop URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CyberscoopSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CybersecuritydiveArticleParams holds the parameters of CybersecuritydiveArticle (GET / POST /v2/cybersecuritydive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CybersecuritydiveArticleParams struct {
+	// Cybersecurity Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CybersecuritydiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// CybersecuritydiveSearchParams holds the parameters of CybersecuritydiveSearch (GET / POST /v2/cybersecuritydive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type CybersecuritydiveSearchParams struct {
+	// Keyword, a Cybersecurity Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *CybersecuritydiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DaftPropertyParams holds the parameters of DaftProperty (GET / POST /v2/daft/property).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DaftPropertyParams struct {
+	// Full daft.ie property URL, the url field from a search result
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed property
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DaftPropertyParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DaftSearchParams holds the parameters of DaftSearch (GET / POST /v2/daft/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DaftSearchParams struct {
+	// Location slug or a daft.ie results URL. Example: dublin
+	Query string `json:"query" api:"query,required"`
+	// sale, rent, share, new, commercial_sale, or commercial_rent. Default sale. Ignored when query is a URL. Default: "sale".
+	Section *string `json:"section" api:"section"`
+	// Page number, starting at 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DaftSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Section != nil {
+		values = append(values, param{"section", *p.Section})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DailydevPostParams holds the parameters of DailydevPost (GET / POST /v2/dailydev/post).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DailydevPostParams struct {
+	// A daily.dev post URL, slug, or id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DailydevPostParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DailydevSearchParams holds the parameters of DailydevSearch (GET / POST /v2/dailydev/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DailydevSearchParams struct {
+	// A keyword or a daily.dev tag, source, or squad URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DailydevSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DailymaverickArticleParams holds the parameters of DailymaverickArticle (GET / POST /v2/dailymaverick/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DailymaverickArticleParams struct {
+	// Daily Maverick article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DailymaverickArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DailymaverickSearchParams holds the parameters of DailymaverickSearch (GET / POST /v2/dailymaverick/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DailymaverickSearchParams struct {
+	// Keyword, a Daily Maverick URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DailymaverickSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DarkreadingArticleParams holds the parameters of DarkreadingArticle (GET / POST /v2/darkreading/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DarkreadingArticleParams struct {
+	// Dark Reading article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DarkreadingArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DarkreadingSearchParams holds the parameters of DarkreadingSearch (GET / POST /v2/darkreading/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DarkreadingSearchParams struct {
+	// Keyword, a Dark Reading URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DarkreadingSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // DartyProductParams holds the parameters of DartyProduct (GET / POST /v2/darty/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type DartyProductParams struct {
@@ -3421,6 +8413,224 @@ func (p *DatasetsLinkedinCompanyParams) params() []param {
 		return nil
 	}
 	values := make([]param, 0, 3)
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DbaAdParams holds the parameters of DbaAd (GET / POST /v2/dba/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DbaAdParams struct {
+	// Full ad URL. Example: https://www.dba.dk/recommerce/forsale/item/26892479
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed ad
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DbaAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DbaSearchParams holds the parameters of DbaSearch (GET / POST /v2/dba/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DbaSearchParams struct {
+	// Keyword or a full results URL. Example: cykel
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DbaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DeadlineArticleParams holds the parameters of DeadlineArticle (GET / POST /v2/deadline/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DeadlineArticleParams struct {
+	// Deadline article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DeadlineArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DeadlineSearchParams holds the parameters of DeadlineSearch (GET / POST /v2/deadline/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DeadlineSearchParams struct {
+	// Keyword, a Deadline URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DeadlineSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DealseekDealParams holds the parameters of DealseekDeal (GET / POST /v2/dealseek/deal).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DealseekDealParams struct {
+	// Deal URL or ASIN.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DealseekDealParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DealseekSearchParams holds the parameters of DealseekSearch (GET / POST /v2/dealseek/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DealseekSearchParams struct {
+	// Keyword or a DealSeek listing URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DealseekSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
 	}
@@ -3524,6 +8734,686 @@ func (p *DecathlonSearchParams) params() []param {
 	return values
 }
 
+// DecryptArticleParams holds the parameters of DecryptArticle (GET / POST /v2/decrypt/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DecryptArticleParams struct {
+	// Decrypt article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DecryptArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DecryptSearchParams holds the parameters of DecryptSearch (GET / POST /v2/decrypt/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DecryptSearchParams struct {
+	// Keyword, a Decrypt URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DecryptSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DefensenewsArticleParams holds the parameters of DefensenewsArticle (GET / POST /v2/defensenews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DefensenewsArticleParams struct {
+	// Defense News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DefensenewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DefensenewsSearchParams holds the parameters of DefensenewsSearch (GET / POST /v2/defensenews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DefensenewsSearchParams struct {
+	// Keyword, a Defense News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DefensenewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DemocracynowArticleParams holds the parameters of DemocracynowArticle (GET / POST /v2/democracynow/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DemocracynowArticleParams struct {
+	// Democracy Now article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DemocracynowArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DemocracynowSearchParams holds the parameters of DemocracynowSearch (GET / POST /v2/democracynow/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DemocracynowSearchParams struct {
+	// Keyword, a Democracy Now URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DemocracynowSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DepopProductParams holds the parameters of DepopProduct (GET / POST /v2/depop/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DepopProductParams struct {
+	// A depop.com /products/{slug}/ URL.
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed listing. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DepopProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DepopSearchParams holds the parameters of DepopSearch (GET / POST /v2/depop/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DepopSearchParams struct {
+	// Keyword or a depop.com search URL.
+	Query string `json:"query" api:"query,required"`
+	// Location: au, ca, de, fr, gb, ie, it, nz, or us. Default fr. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Only page 1 is served. A higher page returns 400.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed cards. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DepopSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DespegarAdParams holds the parameters of DespegarAd (GET / POST /v2/despegar/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DespegarAdParams struct {
+	// Required. Full Despegar detail URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Default es-AR. Aliases: es, en, pt, ar.
+	Language *string `json:"language" api:"language"`
+	// Optional. Three letters, for example ARS. Used only when the page does not show a currency.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. Two-letter site code, for example ar. A full URL in query is left unchanged.
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DespegarAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 8)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DespegarFlightSearchParams holds the parameters of DespegarFlightSearch (GET / POST /v2/despegar/flight/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DespegarFlightSearchParams struct {
+	// IATA pair, city pair, or a Despegar flights URL. The value sent is the code or the page URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. YYYY-MM-DD, today or later. Checked only. The fares still come from the route page. A past date returns 400.
+	Depart *string `json:"depart" api:"depart"`
+	// Optional. Send it only together with depart. It must be after depart. It does not switch the page to a dated shop search.
+	ReturnDate *string `json:"return_date" api:"return_date"`
+	// Optional. Must be at least 1. The route page does not filter by passenger count.
+	Adults *float64 `json:"adults" api:"adults"`
+	// Optional. Default es-AR. Aliases: es, en, pt, ar.
+	Language *string `json:"language" api:"language"`
+	// Optional. Three letters. Used when a fare card does not show a currency. Fallback USD.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in query is left unchanged. Any other code returns 400.
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DespegarFlightSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 11)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Depart != nil {
+		values = append(values, param{"depart", *p.Depart})
+	}
+	if p.ReturnDate != nil {
+		values = append(values, param{"return_date", *p.ReturnDate})
+	}
+	if p.Adults != nil {
+		values = append(values, param{"adults", *p.Adults})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DespegarHotelRoomsParams holds the parameters of DespegarHotelRooms (GET / POST /v2/despegar/hotel/rooms).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DespegarHotelRoomsParams struct {
+	// Required. Despegar detail URL, or the numeric hotel id. The value sent is the URL or the id, not an API URL.
+	Query string `json:"query" api:"query,required"`
+	// Required when query is a hotel id. YYYY-MM-DD, today or later. Send it with check_out.
+	CheckIn *string `json:"check_in" api:"check_in"`
+	// Required when query is a hotel id. YYYY-MM-DD, after check_in.
+	CheckOut *string `json:"check_out" api:"check_out"`
+	// Optional. Default 2. Used when query is a hotel id. The detail URL already contains the occupancy. Default: 2.
+	Adults *float64 `json:"adults" api:"adults"`
+	// Optional. Two-letter site code, for example ar. It does not change the proxy and does not rewrite a detail URL. When query is only a hotel id, ar uses despegar.com.ar and mx uses despegar.com.mx. Any other code returns 400.
+	Country *string `json:"country" api:"country"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DespegarHotelRoomsParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 8)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.CheckIn != nil {
+		values = append(values, param{"check_in", *p.CheckIn})
+	}
+	if p.CheckOut != nil {
+		values = append(values, param{"check_out", *p.CheckOut})
+	}
+	if p.Adults != nil {
+		values = append(values, param{"adults", *p.Adults})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DespegarLocationSearchParams holds the parameters of DespegarLocationSearch (GET / POST /v2/despegar/location/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DespegarLocationSearchParams struct {
+	// Required. Place name, or a Despegar results URL. The value sent is the name or the page URL, not an API URL. A results URL is reduced to the place id in the path. A detail URL with only a hotel number returns 400.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400.
+	Language *string `json:"language" api:"language"`
+	// Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in query is left unchanged. Any other code returns 400.
+	Country *string `json:"country" api:"country"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DespegarLocationSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DespegarSearchParams holds the parameters of DespegarSearch (GET / POST /v2/despegar/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DespegarSearchParams struct {
+	// Required. City name, or a Despegar accommodations URL. The value sent is the city or the page URL, not an API URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. YYYY-MM-DD, today or later. Send it only together with check_out.
+	CheckIn *string `json:"check_in" api:"check_in"`
+	// Optional. Must be after check_in when both are set.
+	CheckOut *string `json:"check_out" api:"check_out"`
+	// Optional. Default 2. Must be at least 1. Default: 2.
+	Adults *float64 `json:"adults" api:"adults"`
+	// Optional. Default 0. Default: 0.
+	Children *float64 `json:"children" api:"children"`
+	// Optional. Comma-separated ages, one per child. If children is set and this is empty, each child is 8.
+	ChildrenAges *string `json:"children_ages" api:"children_ages"`
+	// Optional. Keep hotels whose star count is exactly this value: 1, 2, 3, 4 or 5. Empty keeps every hotel on the page.
+	Stars *string `json:"stars" api:"stars"`
+	// Optional. Three letters, for example ARS. Used only when the card does not show a currency. It is not added to the URL. Prices on despegar.com.ar are usually ARS.
+	Currency *string `json:"currency" api:"currency"`
+	// Optional. price, review_score, or rating. Empty keeps the page order. Other values are ignored.
+	SortBy *string `json:"sort_by" api:"sort_by"`
+	// Optional. Keep only the first N hotels of this page. Empty returns the full page, up to 21. There is no default of 20.
+	MaxResults *float64 `json:"max_results" api:"max_results"`
+	// Optional. Page number. Despegar returns up to 21 hotels per page. Default 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400. If set, it wins over the locale implied by country.
+	Language *string `json:"language" api:"language"`
+	// Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in query is left unchanged. Any other code returns 400.
+	Country *string `json:"country" api:"country"`
+	// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DespegarSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 17)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.CheckIn != nil {
+		values = append(values, param{"check_in", *p.CheckIn})
+	}
+	if p.CheckOut != nil {
+		values = append(values, param{"check_out", *p.CheckOut})
+	}
+	if p.Adults != nil {
+		values = append(values, param{"adults", *p.Adults})
+	}
+	if p.Children != nil {
+		values = append(values, param{"children", *p.Children})
+	}
+	if p.ChildrenAges != nil {
+		values = append(values, param{"children_ages", *p.ChildrenAges})
+	}
+	if p.Stars != nil {
+		values = append(values, param{"stars", *p.Stars})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.SortBy != nil {
+		values = append(values, param{"sort_by", *p.SortBy})
+	}
+	if p.MaxResults != nil {
+		values = append(values, param{"max_results", *p.MaxResults})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Language != nil {
+		values = append(values, param{"language", *p.Language})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DevhuntProductParams holds the parameters of DevhuntProduct (GET / POST /v2/devhunt/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DevhuntProductParams struct {
+	// A DevHunt tool URL or slug.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DevhuntProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DevhuntSearchParams holds the parameters of DevhuntSearch (GET / POST /v2/devhunt/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DevhuntSearchParams struct {
+	// A keyword, the DevHunt homepage, or a /tools/{category} URL. Page belongs on the URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DevhuntSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // DigikeyProductParams holds the parameters of DigikeyProduct (GET / POST /v2/digikey/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type DigikeyProductParams struct {
@@ -3594,6 +9484,44 @@ func (p *DigikeySearchParams) params() []param {
 	}
 	if p.Region != nil {
 		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DiorProductParams holds the parameters of DiorProduct (GET / POST /v2/dior/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DiorProductParams struct {
+	// Dior product URL on dior.com containing /products/. The locale is in the path.
+	Query string `json:"query" api:"query,required"`
+	// Return the rendered HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DiorProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
@@ -3904,6 +9832,72 @@ func (p *DomaincomauSearchParams) params() []param {
 	return values
 }
 
+// DonedealAdParams holds the parameters of DonedealAd (GET / POST /v2/donedeal/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DonedealAdParams struct {
+	// DoneDeal ad URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DonedealAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// DonedealSearchParams holds the parameters of DonedealSearch (GET / POST /v2/donedeal/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type DonedealSearchParams struct {
+	// Keyword or a DoneDeal search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *DonedealSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // DuckduckgoSearchParams holds the parameters of DuckduckgoSearch (GET / POST /v2/duckduckgo/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type DuckduckgoSearchParams struct {
@@ -3939,6 +9933,77 @@ func (p *DuckduckgoSearchParams) params() []param {
 	}
 	if p.Hl != nil {
 		values = append(values, param{"hl", *p.Hl})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// E360ArticleParams holds the parameters of E360Article (GET / POST /v2/e360/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type E360ArticleParams struct {
+	// Yale Environment 360 article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *E360ArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// E360SearchParams holds the parameters of E360Search (GET / POST /v2/e360/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type E360SearchParams struct {
+	// Keyword, a Yale Environment 360 URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *E360SearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -4119,7 +10184,7 @@ func (p *ElcorteinglesSearchParams) params() []param {
 type EleclercProductParams struct {
 	// E.Leclerc product EAN or product page URL.
 	Query string `json:"query" api:"query,required"`
-	// E.Leclerc store sign code. This selects that store's price and stock.
+	// E.Leclerc store sign code. This selects that store's drive and click-and-collect price and stock, not the shelf price.
 	StoreID *string `json:"store_id" api:"store_id"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -4157,7 +10222,7 @@ func (p *EleclercProductParams) params() []param {
 type EleclercSearchParams struct {
 	// Search keyword or phrase to query on E.Leclerc.
 	Query string `json:"query" api:"query,required"`
-	// ID of a specific E.Leclerc store to search in.
+	// E.Leclerc store sign code. It biases search toward that store.
 	StoreID *string `json:"store_id" api:"store_id"`
 	// Page number for paginated results. Default: 1.
 	Page *float64 `json:"page" api:"page"`
@@ -4215,6 +10280,386 @@ func (p *EleclercSuggestParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElectrekArticleParams holds the parameters of ElectrekArticle (GET / POST /v2/electrek/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElectrekArticleParams struct {
+	// Electrek article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElectrekArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElectrekSearchParams holds the parameters of ElectrekSearch (GET / POST /v2/electrek/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElectrekSearchParams struct {
+	// Keyword, a Electrek URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElectrekSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElkjopProductParams holds the parameters of ElkjopProduct (GET / POST /v2/elkjop/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElkjopProductParams struct {
+	// Full product URL on elgiganten.dk, elgiganten.se, or elkjop.no. Default is empty, which is rejected. Example: https://www.elgiganten.dk/product/mobil-tablet-smartwatch/mobiltelefon/samsung-galaxy-a57-5g-smartphone-8128gb-marinebla/1059805
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product. Default false. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElkjopProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElkjopSearchParams holds the parameters of ElkjopSearch (GET / POST /v2/elkjop/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElkjopSearchParams struct {
+	// Product keyword, or a full search URL on elgiganten.dk, elgiganten.se, or elkjop.no. Default is empty, which is rejected. Example: hovedtelefoner
+	Query string `json:"query" api:"query,required"`
+	// Shop region when query is a keyword: dk, se, or no. Default dk. A full URL selects its own shop. Example: dk Default: "dk".
+	Region *string `json:"region" api:"region"`
+	// Results page, starting at 1. Default is the first page, or the page already present in a search URL. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed results. Default false. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElkjopSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElkoProductParams holds the parameters of ElkoProduct (GET / POST /v2/elko/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElkoProductParams struct {
+	// Full elko.is product URL. Example: https://elko.is/vorur/apple-airpods-pro-3-406385/MFHP4ZMA
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElkoProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElkoSearchParams holds the parameters of ElkoSearch (GET / POST /v2/elko/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElkoSearchParams struct {
+	// Product keywords or an elko.is search URL. Example: iphone
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElkoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElmundoArticleParams holds the parameters of ElmundoArticle (GET / POST /v2/elmundo/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElmundoArticleParams struct {
+	// El Mundo article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElmundoArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElmundoSearchParams holds the parameters of ElmundoSearch (GET / POST /v2/elmundo/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElmundoSearchParams struct {
+	// Keyword, a El Mundo URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElmundoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElpaisArticleParams holds the parameters of ElpaisArticle (GET / POST /v2/elpais/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElpaisArticleParams struct {
+	// El País article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElpaisArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ElpaisSearchParams holds the parameters of ElpaisSearch (GET / POST /v2/elpais/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ElpaisSearchParams struct {
+	// Keyword, a El País URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ElpaisSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -4324,6 +10769,467 @@ func (p *EmailVerifyParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EndclothingProductParams holds the parameters of EndclothingProduct (GET / POST /v2/endclothing/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EndclothingProductParams struct {
+	// Product URL or handle.
+	Query string `json:"query" api:"query,required"`
+	// Path prefix used when query is a handle. gb is the default. A full URL keeps its own path. Default: "gb".
+	Locale *string `json:"locale" api:"locale"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EndclothingProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EndclothingSearchParams holds the parameters of EndclothingSearch (GET / POST /v2/endclothing/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EndclothingSearchParams struct {
+	// Keyword or an END search URL with a locale prefix.
+	Query string `json:"query" api:"query,required"`
+	// Path prefix. gb is the default. en-gb is accepted as gb. A full URL keeps its own prefix. Default: "gb".
+	Locale *string `json:"locale" api:"locale"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EndclothingSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EndpointsArticleParams holds the parameters of EndpointsArticle (GET / POST /v2/endpoints/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EndpointsArticleParams struct {
+	// Endpoints News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EndpointsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EndpointsSearchParams holds the parameters of EndpointsSearch (GET / POST /v2/endpoints/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EndpointsSearchParams struct {
+	// Keyword, a Endpoints News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EndpointsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EpicgamesProductParams holds the parameters of EpicgamesProduct (GET / POST /v2/epicgames/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EpicgamesProductParams struct {
+	// Game slug or an Epic Games Store product URL.
+	Query string `json:"query" api:"query,required"`
+	// Store path. en-US (default) or fr. A full store URL keeps its own locale. Default: "en-US".
+	Locale *string `json:"locale" api:"locale"`
+	// Return the page HTML instead of the parsed game. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EpicgamesProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EpicgamesSearchParams holds the parameters of EpicgamesSearch (GET / POST /v2/epicgames/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EpicgamesSearchParams struct {
+	// Keyword or an Epic Games Store browse URL.
+	Query string `json:"query" api:"query,required"`
+	// Store path. en-US (default) or fr. A full store URL keeps its own locale. Default: "en-US".
+	Locale *string `json:"locale" api:"locale"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EpicgamesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EtsyListingParams holds the parameters of EtsyListing (GET / POST /v2/etsy/listing).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EtsyListingParams struct {
+	// Etsy listing URL or numeric listing id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EtsyListingParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EtsySearchParams holds the parameters of EtsySearch (GET / POST /v2/etsy/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EtsySearchParams struct {
+	// Keyword, Etsy search URL, or shop URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EtsySearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EurogamerArticleParams holds the parameters of EurogamerArticle (GET / POST /v2/eurogamer/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EurogamerArticleParams struct {
+	// Eurogamer article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EurogamerArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EurogamerSearchParams holds the parameters of EurogamerSearch (GET / POST /v2/eurogamer/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EurogamerSearchParams struct {
+	// Keyword, a Eurogamer URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EurogamerSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EuronewsArticleParams holds the parameters of EuronewsArticle (GET / POST /v2/euronews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EuronewsArticleParams struct {
+	// Euronews article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EuronewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// EuronewsSearchParams holds the parameters of EuronewsSearch (GET / POST /v2/euronews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type EuronewsSearchParams struct {
+	// Keyword, a Euronews URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *EuronewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -4709,7 +11615,354 @@ func (p *FashionphileSearchParams) params() []param {
 	return values
 }
 
-// FinderChewyProductsParams holds the parameters of FinderChewyProducts (GET / POST /v2/finder/chewy-products).
+// FastcompanyArticleParams holds the parameters of FastcompanyArticle (GET / POST /v2/fastcompany/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FastcompanyArticleParams struct {
+	// Fast Company article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FastcompanyArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FastcompanySearchParams holds the parameters of FastcompanySearch (GET / POST /v2/fastcompany/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FastcompanySearchParams struct {
+	// Keyword, a Fast Company URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FastcompanySearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FazArticleParams holds the parameters of FazArticle (GET / POST /v2/faz/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FazArticleParams struct {
+	// Frankfurter Allgemeine article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FazArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FazSearchParams holds the parameters of FazSearch (GET / POST /v2/faz/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FazSearchParams struct {
+	// Keyword, a Frankfurter Allgemeine URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FazSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FazierProductParams holds the parameters of FazierProduct (GET / POST /v2/fazier/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FazierProductParams struct {
+	// A Fazier launch slug or product URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FazierProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FazierSearchParams holds the parameters of FazierSearch (GET / POST /v2/fazier/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FazierSearchParams struct {
+	// A keyword, a date, or a Fazier listing URL. daily, today, yesterday, and weekly select a launch board.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FazierSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FeedbackParams holds the parameters of Feedback (POST /v2/feedback).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FeedbackParams struct {
+	// What happened, what you expected instead, and how to reproduce it. Plain text.
+	Message string `json:"message" api:"message,required"`
+	// A one-line summary. Defaults to the message's first line.
+	Title *string `json:"title" api:"title"`
+	// bug: an error or a crash; wrong_data / missing_data: the answer is wrong or incomplete; docs_mismatch: the API does not do what the docs say; friction: it works but is hard to use; feature_request: something you need. Allowed values: bug, wrong_data, missing_data, docs_mismatch, friction, feature_r…
+	Category *string `json:"category" api:"category"`
+	// How much it blocks you: critical, you cannot work at all; high, a main task fails; medium, a workaround exists; low, a detail. Allowed values: low, medium, high, critical. Default: "medium".
+	Severity *string `json:"severity" api:"severity"`
+	// The API path concerned, e.g. /v2/google/search. The query string is dropped.
+	Endpoint *string `json:"endpoint" api:"endpoint"`
+	// The id of a failed call or job, when you have one.
+	RequestID *string `json:"request_id" api:"request_id"`
+	// Who is reporting: your name, vendor, version and model.
+	Agent map[string]any `json:"agent" api:"agent"`
+	// What you saw: the HTTP answer, the request you sent, a log, the steps to reproduce. Secrets are removed before it is stored.
+	Evidence []map[string]any `json:"evidence" api:"evidence"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FeedbackParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 11)
+	if p.Message != "" {
+		values = append(values, param{"message", p.Message})
+	}
+	if p.Title != nil {
+		values = append(values, param{"title", *p.Title})
+	}
+	if p.Category != nil {
+		values = append(values, param{"category", *p.Category})
+	}
+	if p.Severity != nil {
+		values = append(values, param{"severity", *p.Severity})
+	}
+	if p.Endpoint != nil {
+		values = append(values, param{"endpoint", *p.Endpoint})
+	}
+	if p.RequestID != nil {
+		values = append(values, param{"request_id", *p.RequestID})
+	}
+	if p.Agent != nil {
+		values = append(values, param{"agent", p.Agent})
+	}
+	if p.Evidence != nil {
+		values = append(values, param{"evidence", p.Evidence})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FiercepharmaArticleParams holds the parameters of FiercepharmaArticle (GET / POST /v2/fiercepharma/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FiercepharmaArticleParams struct {
+	// Fierce Pharma article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FiercepharmaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FiercepharmaSearchParams holds the parameters of FiercepharmaSearch (GET / POST /v2/fiercepharma/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FiercepharmaSearchParams struct {
+	// Keyword, a Fierce Pharma URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FiercepharmaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FinderChewyProductsParams holds the parameters of FinderChewyProducts (GET /v2/finder/chewy-products).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderChewyProductsParams struct {
 	// Free-text search across product titles and IDs. Optional if at least one filter is provided.
@@ -4782,7 +12035,7 @@ func (p *FinderChewyProductsParams) params() []param {
 	return values
 }
 
-// FinderEleclercStoresParams holds the parameters of FinderEleclercStores (GET / POST /v2/finder/eleclerc-stores).
+// FinderEleclercStoresParams holds the parameters of FinderEleclercStores (GET /v2/finder/eleclerc-stores).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderEleclercStoresParams struct {
 	// Filters stores based on a search string. The search is non-case-sensitive and returns all stores whose names contain the specified string.
@@ -4815,7 +12068,7 @@ func (p *FinderEleclercStoresParams) params() []param {
 	return values
 }
 
-// FinderGoogleCountriesParams holds the parameters of FinderGoogleCountries (GET / POST /v2/finder/google-countries).
+// FinderGoogleCountriesParams holds the parameters of FinderGoogleCountries (GET /v2/finder/google-countries).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderGoogleCountriesParams struct {
 	// Filters countries based on a search string. The search is non-case-sensitive and returns all countries whose names contain the specified string.
@@ -4848,7 +12101,7 @@ func (p *FinderGoogleCountriesParams) params() []param {
 	return values
 }
 
-// FinderGoogleLanguagesParams holds the parameters of FinderGoogleLanguages (GET / POST /v2/finder/google-languages).
+// FinderGoogleLanguagesParams holds the parameters of FinderGoogleLanguages (GET /v2/finder/google-languages).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderGoogleLanguagesParams struct {
 	// Filters languages based on a search string. The search is non-case-sensitive and returns all languages whose names contain the specified string.
@@ -4881,7 +12134,7 @@ func (p *FinderGoogleLanguagesParams) params() []param {
 	return values
 }
 
-// FinderGoogleLocationsParams holds the parameters of FinderGoogleLocations (GET / POST /v2/finder/google-locations).
+// FinderGoogleLocationsParams holds the parameters of FinderGoogleLocations (GET /v2/finder/google-locations).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderGoogleLocationsParams struct {
 	// Restricts your search to locations that contain the supplied string.
@@ -4914,7 +12167,7 @@ func (p *FinderGoogleLocationsParams) params() []param {
 	return values
 }
 
-// FinderLeroymerlinProductsParams holds the parameters of FinderLeroymerlinProducts (GET / POST /v2/finder/leroymerlin-products).
+// FinderLeroymerlinProductsParams holds the parameters of FinderLeroymerlinProducts (GET /v2/finder/leroymerlin-products).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderLeroymerlinProductsParams struct {
 	// Free-text search across product titles and IDs. Optional if at least one filter is provided.
@@ -4987,7 +12240,7 @@ func (p *FinderLeroymerlinProductsParams) params() []param {
 	return values
 }
 
-// FinderLeroymerlinStoresParams holds the parameters of FinderLeroymerlinStores (GET / POST /v2/finder/leroymerlin-stores).
+// FinderLeroymerlinStoresParams holds the parameters of FinderLeroymerlinStores (GET /v2/finder/leroymerlin-stores).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderLeroymerlinStoresParams struct {
 	// Filters Leroy Merlin stores based on a search string. The search is non-case-sensitive and matches store names, cities, postal codes and store slugs.
@@ -5020,7 +12273,7 @@ func (p *FinderLeroymerlinStoresParams) params() []param {
 	return values
 }
 
-// FinderLinkedinIndustriesParams holds the parameters of FinderLinkedinIndustries (GET / POST /v2/finder/linkedin-industries).
+// FinderLinkedinIndustriesParams holds the parameters of FinderLinkedinIndustries (GET /v2/finder/linkedin-industries).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderLinkedinIndustriesParams struct {
 	// Restricts your search to industries that contain the supplied string.
@@ -5053,7 +12306,7 @@ func (p *FinderLinkedinIndustriesParams) params() []param {
 	return values
 }
 
-// FinderMrbricolageStoresParams holds the parameters of FinderMrbricolageStores (GET / POST /v2/finder/mrbricolage-stores).
+// FinderMrbricolageStoresParams holds the parameters of FinderMrbricolageStores (GET /v2/finder/mrbricolage-stores).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FinderMrbricolageStoresParams struct {
 	// Filters Mr.Bricolage stores based on a search string. The search is non-case-sensitive and matches store names, cities and postal codes.
@@ -5073,6 +12326,87 @@ func (p *FinderMrbricolageStoresParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FinnAdParams holds the parameters of FinnAd (GET / POST /v2/finn/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FinnAdParams struct {
+	// Full ad URL. Example: https://www.finn.no/recommerce/forsale/item/417198901
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed ad
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FinnAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FinnSearchParams holds the parameters of FinnSearch (GET / POST /v2/finn/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FinnSearchParams struct {
+	// Keyword or a full results URL. Example: sykkel
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FinnSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -5133,6 +12467,72 @@ type FiverrSearchParams struct {
 }
 
 func (p *FiverrSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FlipkartProductParams holds the parameters of FlipkartProduct (GET / POST /v2/flipkart/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FlipkartProductParams struct {
+	// Flipkart product URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FlipkartProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FlipkartSearchParams holds the parameters of FlipkartSearch (GET / POST /v2/flipkart/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FlipkartSearchParams struct {
+	// Keyword or a Flipkart search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FlipkartSearchParams) params() []param {
 	if p == nil {
 		return nil
 	}
@@ -5233,6 +12633,328 @@ func (p *FnacSearchParams) params() []param {
 	return values
 }
 
+// FolhaArticleParams holds the parameters of FolhaArticle (GET / POST /v2/folha/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FolhaArticleParams struct {
+	// Folha de S.Paulo article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FolhaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FolhaSearchParams holds the parameters of FolhaSearch (GET / POST /v2/folha/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FolhaSearchParams struct {
+	// Keyword, a Folha de S.Paulo URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FolhaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ForbesArticleParams holds the parameters of ForbesArticle (GET / POST /v2/forbes/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ForbesArticleParams struct {
+	// Forbes article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ForbesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ForbesSearchParams holds the parameters of ForbesSearch (GET / POST /v2/forbes/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ForbesSearchParams struct {
+	// Keyword, a Forbes URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ForbesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ForeignpolicyArticleParams holds the parameters of ForeignpolicyArticle (GET / POST /v2/foreignpolicy/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ForeignpolicyArticleParams struct {
+	// Foreign Policy article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ForeignpolicyArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ForeignpolicySearchParams holds the parameters of ForeignpolicySearch (GET / POST /v2/foreignpolicy/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ForeignpolicySearchParams struct {
+	// Keyword, a Foreign Policy URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ForeignpolicySearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Forever21ProductParams holds the parameters of Forever21Product (GET / POST /v2/forever21/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Forever21ProductParams struct {
+	// Product handle, for example 01409115, or a forever21.com product URL.
+	Query string `json:"query" api:"query,required"`
+	// Return the Shopify JSON instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Forever21ProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FortuneArticleParams holds the parameters of FortuneArticle (GET / POST /v2/fortune/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FortuneArticleParams struct {
+	// Fortune article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FortuneArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FortuneSearchParams holds the parameters of FortuneSearch (GET / POST /v2/fortune/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FortuneSearchParams struct {
+	// Keyword, a Fortune URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FortuneSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // FotocasaAdParams holds the parameters of FotocasaAd (GET / POST /v2/fotocasa/ad).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FotocasaAdParams struct {
@@ -5293,6 +13015,219 @@ func (p *FotocasaSearchParams) params() []param {
 	}
 	if p.Operation != nil {
 		values = append(values, param{"operation", *p.Operation})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FoxnewsArticleParams holds the parameters of FoxnewsArticle (GET / POST /v2/foxnews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FoxnewsArticleParams struct {
+	// Fox News article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FoxnewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FoxnewsSearchParams holds the parameters of FoxnewsSearch (GET / POST /v2/foxnews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FoxnewsSearchParams struct {
+	// Keyword, a Fox News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FoxnewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// France24ArticleParams holds the parameters of France24Article (GET / POST /v2/france24/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type France24ArticleParams struct {
+	// France 24 article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *France24ArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// France24SearchParams holds the parameters of France24Search (GET / POST /v2/france24/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type France24SearchParams struct {
+	// Keyword, a France 24 URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *France24SearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FranceinfoArticleParams holds the parameters of FranceinfoArticle (GET / POST /v2/franceinfo/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FranceinfoArticleParams struct {
+	// France Info article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FranceinfoArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FranceinfoSearchParams holds the parameters of FranceinfoSearch (GET / POST /v2/franceinfo/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FranceinfoSearchParams struct {
+	// Keyword, a France Info URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FranceinfoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -5375,6 +13310,77 @@ func (p *FranchisedirectSearchParams) params() []param {
 	return values
 }
 
+// FreightwavesArticleParams holds the parameters of FreightwavesArticle (GET / POST /v2/freightwaves/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FreightwavesArticleParams struct {
+	// FreightWaves article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FreightwavesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FreightwavesSearchParams holds the parameters of FreightwavesSearch (GET / POST /v2/freightwaves/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FreightwavesSearchParams struct {
+	// Keyword, a FreightWaves URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FreightwavesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // FressnapfProductParams holds the parameters of FressnapfProduct (GET / POST /v2/fressnapf/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type FressnapfProductParams struct {
@@ -5443,6 +13449,87 @@ func (p *FressnapfSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FromjapanAuctionParams holds the parameters of FromjapanAuction (GET / POST /v2/fromjapan/auction).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FromjapanAuctionParams struct {
+	// A From Japan Yahoo auction URL, or the auction id.
+	Query string `json:"query" api:"query,required"`
+	// Language when query is only an id. A URL already selects the language.
+	Locale *string `json:"locale" api:"locale"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FromjapanAuctionParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// FromjapanSearchParams holds the parameters of FromjapanSearch (GET / POST /v2/fromjapan/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type FromjapanSearchParams struct {
+	// A keyword or a From Japan search URL. The URL keeps its filters and language.
+	Query string `json:"query" api:"query,required"`
+	// Language storefront for a bare keyword. A URL already selects the language.
+	Locale *string `json:"locale" api:"locale"`
+	// Page number. The first page is 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FromjapanSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -5575,6 +13662,77 @@ func (p *G2ProductInfoParams) params() []param {
 	return values
 }
 
+// GamekultArticleParams holds the parameters of GamekultArticle (GET / POST /v2/gamekult/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GamekultArticleParams struct {
+	// Gamekult article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GamekultArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GamekultSearchParams holds the parameters of GamekultSearch (GET / POST /v2/gamekult/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GamekultSearchParams struct {
+	// Keyword, a Gamekult URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GamekultSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // GithubUserInfoParams holds the parameters of GithubUserInfo (GET / POST /v2/github/user/info).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type GithubUserInfoParams struct {
@@ -5611,7 +13769,7 @@ func (p *GithubUserInfoParams) params() []param {
 // GlassdoorCompanyInfoParams holds the parameters of GlassdoorCompanyInfo (GET / POST /v2/glassdoor/company/info).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type GlassdoorCompanyInfoParams struct {
-	// Company URL or employer id.\n\nExample:\n\n 1692882
+	// Company URL or employer id.
 	Query string `json:"query" api:"query,required"`
 	// Glassdoor TLD when query is not a full URL. Default: "fr".
 	Domain *string `json:"domain" api:"domain"`
@@ -5649,7 +13807,7 @@ func (p *GlassdoorCompanyInfoParams) params() []param {
 // GlassdoorCompanySearchParams holds the parameters of GlassdoorCompanySearch (GET / POST /v2/glassdoor/company/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type GlassdoorCompanySearchParams struct {
-	// Employer keyword, or a full Glassdoor autocomplete URL.\n\nExample:\n\n airbus
+	// Employer keyword, or a full Glassdoor autocomplete URL.
 	Query string `json:"query" api:"query,required"`
 	// Glassdoor TLD (fr, com, co.uk, …). Default: "fr".
 	Domain *string `json:"domain" api:"domain"`
@@ -5687,7 +13845,7 @@ func (p *GlassdoorCompanySearchParams) params() []param {
 // GlassdoorJobInfoParams holds the parameters of GlassdoorJobInfo (GET / POST /v2/glassdoor/job/info).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type GlassdoorJobInfoParams struct {
-	// Job listing URL or jl id.\n\nExample:\n\n 1010283388161
+	// Job listing URL or jl id.
 	Query string `json:"query" api:"query,required"`
 	// Glassdoor TLD when query is not a full URL. Default: "fr".
 	Domain *string `json:"domain" api:"domain"`
@@ -5762,6 +13920,310 @@ func (p *GlassdoorJobSearchParams) params() []param {
 	}
 	if p.Remote != nil {
 		values = append(values, param{"remote", *p.Remote})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GlobeandmailArticleParams holds the parameters of GlobeandmailArticle (GET / POST /v2/globeandmail/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GlobeandmailArticleParams struct {
+	// The Globe and Mail article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GlobeandmailArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GlobeandmailSearchParams holds the parameters of GlobeandmailSearch (GET / POST /v2/globeandmail/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GlobeandmailSearchParams struct {
+	// Keyword, a The Globe and Mail URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GlobeandmailSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GlobestArticleParams holds the parameters of GlobestArticle (GET / POST /v2/globest/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GlobestArticleParams struct {
+	// GlobeSt article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GlobestArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GlobestSearchParams holds the parameters of GlobestSearch (GET / POST /v2/globest/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GlobestSearchParams struct {
+	// Keyword, a GlobeSt URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GlobestSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GoatPricesParams holds the parameters of GoatPrices (GET / POST /v2/goat/prices).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GoatPricesParams struct {
+	// Numeric GOAT product id, a slug, or a goat.com product URL.
+	Query string `json:"query" api:"query,required"`
+	// US, FR, or GB. GOAT still returns USD; the amount changes with the country. Default: "US".
+	Country *string `json:"country" api:"country"`
+	// Return the buy-bar JSON instead of the parsed sizes. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GoatPricesParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GoatProductParams holds the parameters of GoatProduct (GET / POST /v2/goat/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GoatProductParams struct {
+	// GOAT slug, or a goat.com product URL. The locale is the first path segment, for example /en-us/ or /fr-fr/.
+	Query string `json:"query" api:"query,required"`
+	// Return the Next.js product JSON instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GoatProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GoatSearchParams holds the parameters of GoatSearch (GET / POST /v2/goat/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GoatSearchParams struct {
+	// Search text, for example jordan.
+	Query string `json:"query" api:"query,required"`
+	// Return the suggestion JSON instead of the parsed cards. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GoatSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GoatTrendsParams holds the parameters of GoatTrends (GET / POST /v2/goat/trends).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GoatTrendsParams struct {
+	// Page number, starting at 1. Each page has 24 products. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// popular, relevance, recent, or release_date. recent and release_date keep footwear only. Default: "popular".
+	SortBy *string `json:"sort_by" api:"sort_by"`
+	// Return the search JSON instead of the parsed cards. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GoatTrendsParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.SortBy != nil {
+		values = append(values, param{"sort_by", *p.SortBy})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -6731,6 +15193,148 @@ func (p *GreenhouseSearchParams) params() []param {
 	return values
 }
 
+// GristArticleParams holds the parameters of GristArticle (GET / POST /v2/grist/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GristArticleParams struct {
+	// Grist article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GristArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GristSearchParams holds the parameters of GristSearch (GET / POST /v2/grist/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GristSearchParams struct {
+	// Keyword, a Grist URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GristSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GrocerydiveArticleParams holds the parameters of GrocerydiveArticle (GET / POST /v2/grocerydive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GrocerydiveArticleParams struct {
+	// Grocery Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GrocerydiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GrocerydiveSearchParams holds the parameters of GrocerydiveSearch (GET / POST /v2/grocerydive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GrocerydiveSearchParams struct {
+	// Keyword, a Grocery Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GrocerydiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // GsaelibraryContractParams holds the parameters of GsaelibraryContract (GET / POST /v2/gsaelibrary/contract).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type GsaelibraryContractParams struct {
@@ -6784,6 +15388,670 @@ func (p *GsaelibrarySearchParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GuloggratisAdParams holds the parameters of GuloggratisAd (GET / POST /v2/guloggratis/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GuloggratisAdParams struct {
+	// Full ad URL. Example: https://www.guloggratis.dk/annonce/725ecc01-5d7b-4020-b9fb-c3c0de7126f7/dame-cykel
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed ad
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GuloggratisAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GuloggratisSearchParams holds the parameters of GuloggratisSearch (GET / POST /v2/guloggratis/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GuloggratisSearchParams struct {
+	// Keyword or a full results URL. Example: cykel
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GuloggratisSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GumtreeAdParams holds the parameters of GumtreeAd (GET / POST /v2/gumtree/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GumtreeAdParams struct {
+	// Gumtree ad URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GumtreeAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// GumtreeSearchParams holds the parameters of GumtreeSearch (GET / POST /v2/gumtree/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type GumtreeSearchParams struct {
+	// Keyword or a Gumtree search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *GumtreeSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HaaretzArticleParams holds the parameters of HaaretzArticle (GET / POST /v2/haaretz/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HaaretzArticleParams struct {
+	// Haaretz article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HaaretzArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HaaretzSearchParams holds the parameters of HaaretzSearch (GET / POST /v2/haaretz/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HaaretzSearchParams struct {
+	// Keyword, a Haaretz URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HaaretzSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HackernewsItemParams holds the parameters of HackernewsItem (GET / POST /v2/hackernews/item).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HackernewsItemParams struct {
+	// Required. A numeric item id, or a news.ycombinator.com item URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HackernewsItemParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HackernewsSearchParams holds the parameters of HackernewsSearch (GET / POST /v2/hackernews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HackernewsSearchParams struct {
+	// Required. A keyword, the Hacker News front page, or an hn.algolia.com search URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional. Page number starting at 1. Defaults to 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HackernewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HackernewsUserParams holds the parameters of HackernewsUser (GET / POST /v2/hackernews/user).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HackernewsUserParams struct {
+	// Required. A username, or a news.ycombinator.com user URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HackernewsUserParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HealthcarediveArticleParams holds the parameters of HealthcarediveArticle (GET / POST /v2/healthcaredive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HealthcarediveArticleParams struct {
+	// Healthcare Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HealthcarediveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HealthcarediveSearchParams holds the parameters of HealthcarediveSearch (GET / POST /v2/healthcaredive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HealthcarediveSearchParams struct {
+	// Keyword, a Healthcare Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HealthcarediveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HermesProductParams holds the parameters of HermesProduct (GET / POST /v2/hermes/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HermesProductParams struct {
+	// Hermès product URL on hermes.com containing /product/. The locale is in the path.
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HermesProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HindustantimesArticleParams holds the parameters of HindustantimesArticle (GET / POST /v2/hindustantimes/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HindustantimesArticleParams struct {
+	// Hindustan Times article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HindustantimesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HindustantimesSearchParams holds the parameters of HindustantimesSearch (GET / POST /v2/hindustantimes/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HindustantimesSearchParams struct {
+	// Keyword, a Hindustan Times URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HindustantimesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HmProductParams holds the parameters of HmProduct (GET / POST /v2/hm/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HmProductParams struct {
+	// H&M product URL or an article code.
+	Query string `json:"query" api:"query,required"`
+	// Store used when query is an article code. fr_fr (default) or en_us. A full URL keeps its own locale. Default: "fr_fr".
+	Locale *string `json:"locale" api:"locale"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HmProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HmSearchParams holds the parameters of HmSearch (GET / POST /v2/hm/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HmSearchParams struct {
+	// Keyword or an H&M search URL.
+	Query string `json:"query" api:"query,required"`
+	// Store locale. fr_fr (default) or en_us. A full URL keeps its own locale. Default: "fr_fr".
+	Locale *string `json:"locale" api:"locale"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HmSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HollywoodreporterArticleParams holds the parameters of HollywoodreporterArticle (GET / POST /v2/hollywoodreporter/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HollywoodreporterArticleParams struct {
+	// The Hollywood Reporter article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HollywoodreporterArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HollywoodreporterSearchParams holds the parameters of HollywoodreporterSearch (GET / POST /v2/hollywoodreporter/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HollywoodreporterSearchParams struct {
+	// Keyword, a The Hollywood Reporter URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HollywoodreporterSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -6863,6 +16131,219 @@ func (p *HomestraSearchParams) params() []param {
 	return values
 }
 
+// HousingwireArticleParams holds the parameters of HousingwireArticle (GET / POST /v2/housingwire/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HousingwireArticleParams struct {
+	// HousingWire article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HousingwireArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HousingwireSearchParams holds the parameters of HousingwireSearch (GET / POST /v2/housingwire/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HousingwireSearchParams struct {
+	// Keyword, a HousingWire URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HousingwireSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HrdiveArticleParams holds the parameters of HrdiveArticle (GET / POST /v2/hrdive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HrdiveArticleParams struct {
+	// HR Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HrdiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HrdiveSearchParams holds the parameters of HrdiveSearch (GET / POST /v2/hrdive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HrdiveSearchParams struct {
+	// Keyword, a HR Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HrdiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HuffpostArticleParams holds the parameters of HuffpostArticle (GET / POST /v2/huffpost/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HuffpostArticleParams struct {
+	// HuffPost article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HuffpostArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HuffpostSearchParams holds the parameters of HuffpostSearch (GET / POST /v2/huffpost/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HuffpostSearchParams struct {
+	// Keyword, a HuffPost URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HuffpostSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // HuggingfaceModelParams holds the parameters of HuggingfaceModel (GET / POST /v2/huggingface/model).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type HuggingfaceModelParams struct {
@@ -6916,6 +16397,87 @@ func (p *HuggingfaceSearchParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HuutoAdParams holds the parameters of HuutoAd (GET / POST /v2/huuto/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HuutoAdParams struct {
+	// Full huuto.net ad URL. Example: https://www.huuto.net/kohteet/kiss-kirja/655226938
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed object
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HuutoAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// HuutoSearchParams holds the parameters of HuutoSearch (GET / POST /v2/huuto/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type HuutoSearchParams struct {
+	// Keyword or a huuto.net search URL. Example: kirja
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed object
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *HuutoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -7104,6 +16666,77 @@ func (p *IdealoSearchParams) params() []param {
 	return values
 }
 
+// IgnArticleParams holds the parameters of IgnArticle (GET / POST /v2/ign/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type IgnArticleParams struct {
+	// IGN article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *IgnArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// IgnSearchParams holds the parameters of IgnSearch (GET / POST /v2/ign/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type IgnSearchParams struct {
+	// Keyword, a IGN URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *IgnSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // IkeaProductParams holds the parameters of IkeaProduct (GET / POST /v2/ikea/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type IkeaProductParams struct {
@@ -7173,7 +16806,7 @@ func (p *IkeaSearchParams) params() []param {
 // Immobilienscout24PropertyParams holds the parameters of Immobilienscout24Property (GET / POST /v2/immobilienscout24/property).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type Immobilienscout24PropertyParams struct {
-	// The expose id, or the expose page URL. Default: "168052908".
+	// The expose id, or the expose page URL.
 	Query string `json:"query" api:"query,required"`
 	// When true, return the raw HTML in result instead of the parsed expose.
 	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
@@ -7211,7 +16844,7 @@ func (p *Immobilienscout24PropertyParams) params() []param {
 // Immobilienscout24SearchParams holds the parameters of Immobilienscout24Search (GET / POST /v2/immobilienscout24/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type Immobilienscout24SearchParams struct {
-	// Where to search. Default: "berlin/berlin".
+	// Where to search.
 	Query string `json:"query" api:"query,required"`
 	// Rent or buy.
 	RealEstateType *string `json:"real_estate_type" api:"real_estate_type"`
@@ -7656,6 +17289,143 @@ func (p *IndeedJobSearchParams) params() []param {
 	return values
 }
 
+// IndependentArticleParams holds the parameters of IndependentArticle (GET / POST /v2/independent/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type IndependentArticleParams struct {
+	// The Independent article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *IndependentArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// IndependentSearchParams holds the parameters of IndependentSearch (GET / POST /v2/independent/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type IndependentSearchParams struct {
+	// Keyword, a The Independent URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *IndependentSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// IndiehackersProductParams holds the parameters of IndiehackersProduct (GET / POST /v2/indiehackers/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type IndiehackersProductParams struct {
+	// Indie Hackers product slug or product URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *IndiehackersProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// IndiehackersSearchParams holds the parameters of IndiehackersSearch (GET / POST /v2/indiehackers/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type IndiehackersSearchParams struct {
+	// Keyword, product slug, or the public products URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *IndiehackersSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // InetProductParams holds the parameters of InetProduct (GET / POST /v2/inet/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type InetProductParams struct {
@@ -7724,6 +17494,290 @@ func (p *InetSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// InkstickArticleParams holds the parameters of InkstickArticle (GET / POST /v2/inkstick/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type InkstickArticleParams struct {
+	// Inkstick article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *InkstickArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// InkstickSearchParams holds the parameters of InkstickSearch (GET / POST /v2/inkstick/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type InkstickSearchParams struct {
+	// Keyword, a Inkstick URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *InkstickSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// InmanArticleParams holds the parameters of InmanArticle (GET / POST /v2/inman/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type InmanArticleParams struct {
+	// Inman article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *InmanArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// InmanSearchParams holds the parameters of InmanSearch (GET / POST /v2/inman/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type InmanSearchParams struct {
+	// Keyword, a Inman URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *InmanSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Inmuebles24AdParams holds the parameters of Inmuebles24Ad (GET / POST /v2/inmuebles24/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Inmuebles24AdParams struct {
+	// Listing URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Inmuebles24AdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Inmuebles24SearchParams holds the parameters of Inmuebles24Search (GET / POST /v2/inmuebles24/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Inmuebles24SearchParams struct {
+	// A place or a full inmuebles24.com results URL.
+	Query string `json:"query" api:"query,required"`
+	// Page from 1. Page 2 is sent as -pagina-2.html.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Inmuebles24SearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// InsideclimatenewsArticleParams holds the parameters of InsideclimatenewsArticle (GET / POST /v2/insideclimatenews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type InsideclimatenewsArticleParams struct {
+	// Inside Climate News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *InsideclimatenewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// InsideclimatenewsSearchParams holds the parameters of InsideclimatenewsSearch (GET / POST /v2/insideclimatenews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type InsideclimatenewsSearchParams struct {
+	// Keyword, a Inside Climate News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *InsideclimatenewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -8036,6 +18090,148 @@ func (p *JameseditionSearchParams) params() []param {
 	return values
 }
 
+// JeuneafriqueArticleParams holds the parameters of JeuneafriqueArticle (GET / POST /v2/jeuneafrique/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JeuneafriqueArticleParams struct {
+	// Jeune Afrique article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JeuneafriqueArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// JeuneafriqueSearchParams holds the parameters of JeuneafriqueSearch (GET / POST /v2/jeuneafrique/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JeuneafriqueSearchParams struct {
+	// Keyword, a Jeune Afrique URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JeuneafriqueSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// JeuxvideoArticleParams holds the parameters of JeuxvideoArticle (GET / POST /v2/jeuxvideo/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JeuxvideoArticleParams struct {
+	// Jeuxvideo.com article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JeuxvideoArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// JeuxvideoSearchParams holds the parameters of JeuxvideoSearch (GET / POST /v2/jeuxvideo/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JeuxvideoSearchParams struct {
+	// Keyword, a Jeuxvideo.com URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JeuxvideoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // JobsParams holds the parameters of Jobs (GET /v1/jobs/{id}).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type JobsParams struct {
@@ -8050,6 +18246,234 @@ func (p *JobsParams) params() []param {
 	values := make([]param, 0, 1)
 	if p.ID != "" {
 		values = append(values, param{"id", p.ID})
+	}
+	return values
+}
+
+// JofogasAdParams holds the parameters of JofogasAd (GET / POST /v2/jofogas/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JofogasAdParams struct {
+	// Ad URL ending in .htm.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JofogasAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// JofogasSearchParams holds the parameters of JofogasSearch (GET / POST /v2/jofogas/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JofogasSearchParams struct {
+	// Keyword or a Jófogás search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JofogasSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// JoybuyProductParams holds the parameters of JoybuyProduct (GET / POST /v2/joybuy/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JoybuyProductParams struct {
+	// Product URL (/dp/{sku} or /dp/{slug}/{sku}) or a numeric SKU. A search URL returns 400. A bare SKU uses region (default fr). m.joybuy.* is read as www.joybuy.*.
+	Query string `json:"query" api:"query,required"`
+	// Storefront when query is a bare SKU: fr (default), de, nl, be, lu, uk or gb. be and lu both use www.joybuy.nl. Ignored when query is a URL. Any other value returns 400.
+	Region *string `json:"region" api:"region"`
+	// When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JoybuyProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// JoybuySearchParams holds the parameters of JoybuySearch (GET / POST /v2/joybuy/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type JoybuySearchParams struct {
+	// Keyword, or a full Joybuy search URL (/s?k=). A product URL returns 400. A keyword is searched on region (default fr). A full URL selects its own host and region is ignored. URL-encode this value when it contains ? or &, or send it in a POST JSON body. Unencoded, everything after the first & is dro…
+	Query string `json:"query" api:"query,required"`
+	// Page number, from 1. Overrides a page already present in the search URL. Omit it to keep the URL page, or to request page 1 for a keyword.
+	Page *float64 `json:"page" api:"page"`
+	// Storefront for a keyword: fr (default), de, nl, be, lu, uk or gb. be and lu both use www.joybuy.nl. gb is the same storefront as uk. Ignored when query is a full URL. Any other value returns 400.
+	Region *string `json:"region" api:"region"`
+	// When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *JoybuySearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KffhealthnewsArticleParams holds the parameters of KffhealthnewsArticle (GET / POST /v2/kffhealthnews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KffhealthnewsArticleParams struct {
+	// KFF Health News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KffhealthnewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KffhealthnewsSearchParams holds the parameters of KffhealthnewsSearch (GET / POST /v2/kffhealthnews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KffhealthnewsSearchParams struct {
+	// Keyword, a KFF Health News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KffhealthnewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
 	}
 	return values
 }
@@ -8168,6 +18592,366 @@ func (p *KijijiSearchParams) params() []param {
 	return values
 }
 
+// KleinanzeigenAdParams holds the parameters of KleinanzeigenAd (GET / POST /v2/kleinanzeigen/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KleinanzeigenAdParams struct {
+	// Ad URL or numeric ad id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KleinanzeigenAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KleinanzeigenSearchParams holds the parameters of KleinanzeigenSearch (GET / POST /v2/kleinanzeigen/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KleinanzeigenSearchParams struct {
+	// Keyword or a Kleinanzeigen search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KleinanzeigenSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KomplettProductParams holds the parameters of KomplettProduct (GET / POST /v2/komplett/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KomplettProductParams struct {
+	// Full komplett.no product URL. Example: https://www.komplett.no/product/1343855/mobil-tablets-klokker/mobiltelefoner/iphone-18-pro-256gb-burgundy
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KomplettProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KomplettSearchParams holds the parameters of KomplettSearch (GET / POST /v2/komplett/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KomplettSearchParams struct {
+	// Keyword or a full komplett.no search URL. Example: iphone
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Komplett embeds only the first page, so page 2 is 404. Example: 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KomplettSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KoreaheraldArticleParams holds the parameters of KoreaheraldArticle (GET / POST /v2/koreaherald/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KoreaheraldArticleParams struct {
+	// The Korea Herald article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KoreaheraldArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KoreaheraldSearchParams holds the parameters of KoreaheraldSearch (GET / POST /v2/koreaherald/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KoreaheraldSearchParams struct {
+	// Keyword, a The Korea Herald URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KoreaheraldSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KotakuArticleParams holds the parameters of KotakuArticle (GET / POST /v2/kotaku/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KotakuArticleParams struct {
+	// Kotaku article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KotakuArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KotakuSearchParams holds the parameters of KotakuSearch (GET / POST /v2/kotaku/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KotakuSearchParams struct {
+	// Keyword, a Kotaku URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KotakuSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KrebsArticleParams holds the parameters of KrebsArticle (GET / POST /v2/krebs/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KrebsArticleParams struct {
+	// Krebs on Security article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KrebsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// KrebsSearchParams holds the parameters of KrebsSearch (GET / POST /v2/krebs/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type KrebsSearchParams struct {
+	// Keyword, a Krebs on Security URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *KrebsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // KrogerProductParams holds the parameters of KrogerProduct (GET / POST /v2/kroger/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type KrogerProductParams struct {
@@ -8246,6 +19030,77 @@ func (p *KrogerSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LacroixArticleParams holds the parameters of LacroixArticle (GET / POST /v2/lacroix/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LacroixArticleParams struct {
+	// La Croix article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LacroixArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LacroixSearchParams holds the parameters of LacroixSearch (GET / POST /v2/lacroix/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LacroixSearchParams struct {
+	// Keyword, a La Croix URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LacroixSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -8380,6 +19235,143 @@ func (p *LamudiSearchParams) params() []param {
 	return values
 }
 
+// LatimesArticleParams holds the parameters of LatimesArticle (GET / POST /v2/latimes/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LatimesArticleParams struct {
+	// Los Angeles Times article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LatimesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LatimesSearchParams holds the parameters of LatimesSearch (GET / POST /v2/latimes/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LatimesSearchParams struct {
+	// Keyword, a Los Angeles Times URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LatimesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LaunchingnextSearchParams holds the parameters of LaunchingnextSearch (GET / POST /v2/launchingnext/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LaunchingnextSearchParams struct {
+	// Topic keyword, or a Launching Next listing URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LaunchingnextSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LaunchingnextStartupParams holds the parameters of LaunchingnextStartup (GET / POST /v2/launchingnext/startup).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LaunchingnextStartupParams struct {
+	// Launching Next startup URL, or slug/id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LaunchingnextStartupParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // LeboncoinAdParams holds the parameters of LeboncoinAd (GET / POST /v2/leboncoin/ad).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type LeboncoinAdParams struct {
@@ -8484,6 +19476,239 @@ func (p *LeboncoinSearchAPIParams) params() []param {
 	return values
 }
 
+// LefigaroArticleParams holds the parameters of LefigaroArticle (GET / POST /v2/lefigaro/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LefigaroArticleParams struct {
+	// Le Figaro article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LefigaroArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LefigaroSearchParams holds the parameters of LefigaroSearch (GET / POST /v2/lefigaro/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LefigaroSearchParams struct {
+	// Keyword, a Le Figaro URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LefigaroSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LegoProductParams holds the parameters of LegoProduct (GET / POST /v2/lego/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LegoProductParams struct {
+	// Product URL on a kept locale, a slug such as taj-mahal-21056, or a set number such as 21056.
+	Query string `json:"query" api:"query,required"`
+	// Shop locale when query is a slug or a set number. One of: cs-cz, da-dk, de-at, de-ch, de-de, de-lu, en-at, en-au, en-be, en-ca, en-ch, en-cz, en-de, en-dk, en-ee, en-es, en-fi, en-fr, en-gb, en-gr, en-hu, en-ie, en-it, en-lt, en-lu, en-lv, en-mx, en-my, en-nl, en-no, en-nz, en-pl, en-pt, en-se, en-…
+	Region *string `json:"region" api:"region"`
+	// Return the rendered page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LegoProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LegoSearchParams holds the parameters of LegoSearch (GET / POST /v2/lego/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LegoSearchParams struct {
+	// Keyword, or a www.lego.com search URL on a kept locale.
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// Shop locale when query is a keyword. One of: cs-cz, da-dk, de-at, de-ch, de-de, de-lu, en-at, en-au, en-be, en-ca, en-ch, en-cz, en-de, en-dk, en-ee, en-es, en-fi, en-fr, en-gb, en-gr, en-hu, en-ie, en-it, en-lt, en-lu, en-lv, en-mx, en-my, en-nl, en-no, en-nz, en-pl, en-pt, en-se, en-sg, en-si, en…
+	Region *string `json:"region" api:"region"`
+	// Return the rendered page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LegoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LemondeArticleParams holds the parameters of LemondeArticle (GET / POST /v2/lemonde/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LemondeArticleParams struct {
+	// Le Monde article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LemondeArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LemondeSearchParams holds the parameters of LemondeSearch (GET / POST /v2/lemonde/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LemondeSearchParams struct {
+	// Keyword, a Le Monde URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LemondeSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // LenovoProductParams holds the parameters of LenovoProduct (GET / POST /v2/lenovo/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type LenovoProductParams struct {
@@ -8542,6 +19767,148 @@ func (p *LenovoSearchParams) params() []param {
 	}
 	if p.Locale != nil {
 		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LeparisienArticleParams holds the parameters of LeparisienArticle (GET / POST /v2/leparisien/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LeparisienArticleParams struct {
+	// Le Parisien article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LeparisienArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LeparisienSearchParams holds the parameters of LeparisienSearch (GET / POST /v2/leparisien/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LeparisienSearchParams struct {
+	// Keyword, a Le Parisien URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LeparisienSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LequipeArticleParams holds the parameters of LequipeArticle (GET / POST /v2/lequipe/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LequipeArticleParams struct {
+	// L'Équipe article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LequipeArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LequipeSearchParams holds the parameters of LequipeSearch (GET / POST /v2/lequipe/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LequipeSearchParams struct {
+	// Keyword, a L'Équipe URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LequipeSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -8643,6 +20010,148 @@ func (p *LeroymerlinSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LesechosArticleParams holds the parameters of LesechosArticle (GET / POST /v2/lesechos/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LesechosArticleParams struct {
+	// Les Echos article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LesechosArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LesechosSearchParams holds the parameters of LesechosSearch (GET / POST /v2/lesechos/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LesechosSearchParams struct {
+	// Keyword, a Les Echos URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LesechosSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LexpressArticleParams holds the parameters of LexpressArticle (GET / POST /v2/lexpress/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LexpressArticleParams struct {
+	// L'Express article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LexpressArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LexpressSearchParams holds the parameters of LexpressSearch (GET / POST /v2/lexpress/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LexpressSearchParams struct {
+	// Keyword, a L'Express URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LexpressSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -8905,7 +20414,7 @@ type LinkedinJobSearchParams struct {
 	GeoID *string `json:"geo_id" api:"geo_id"`
 	// LinkedIn numeric company ID to filter results to jobs posted by a specific company.
 	CompanyID *string `json:"company_id" api:"company_id"`
-	// Page number for paginating through results. Default is 1. Each page returns up to 25 job listings. Default: 1.
+	// Page number. Default is 1. Default: 1.
 	Page *float64 `json:"page" api:"page"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -9197,6 +20706,77 @@ func (p *LinkedinadlibrarySearchParams) params() []param {
 	return values
 }
 
+// LobsArticleParams holds the parameters of LobsArticle (GET / POST /v2/lobs/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LobsArticleParams struct {
+	// L'Obs article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LobsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// LobsSearchParams holds the parameters of LobsSearch (GET / POST /v2/lobs/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type LobsSearchParams struct {
+	// Keyword, a L'Obs URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *LobsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // LoopnetPropertyParams holds the parameters of LoopnetProperty (GET / POST /v2/loopnet/property).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type LoopnetPropertyParams struct {
@@ -9268,6 +20848,87 @@ func (p *LoopnetSearchParams) params() []param {
 	return values
 }
 
+// MacysProductParams holds the parameters of MacysProduct (GET / POST /v2/macys/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MacysProductParams struct {
+	// Product URL on macys.com, or a numeric product id.
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MacysProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MacysSearchParams holds the parameters of MacysSearch (GET / POST /v2/macys/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MacysSearchParams struct {
+	// Keyword or a macys.com URL. Another domain is rejected.
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Page 2 uses /Pageindex/2. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MacysSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // MaerskTrackingParams holds the parameters of MaerskTracking (GET / POST /v2/maersk/tracking).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type MaerskTrackingParams struct {
@@ -9290,6 +20951,92 @@ func (p *MaerskTrackingParams) params() []param {
 	values := make([]param, 0, 5)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MangoProductParams holds the parameters of MangoProduct (GET / POST /v2/mango/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MangoProductParams struct {
+	// A shop.mango.com product URL. The colour segment in the path selects the colour.
+	Query string `json:"query" api:"query,required"`
+	// Unused when query is a full product URL. The URL path carries the region. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MangoProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MangoSearchParams holds the parameters of MangoSearch (GET / POST /v2/mango/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MangoSearchParams struct {
+	// Keyword or a shop.mango.com search URL.
+	Query string `json:"query" api:"query,required"`
+	// Store for a keyword. fr (default) is /fr/fr/search/femme. us is /us/en/search/women. gb and uk are /gb/en/search/women. A full URL keeps its own path. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Return the page HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MangoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
@@ -9391,6 +21138,214 @@ type ManomanoSearchParams struct {
 }
 
 func (p *ManomanoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MarianneArticleParams holds the parameters of MarianneArticle (GET / POST /v2/marianne/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MarianneArticleParams struct {
+	// Marianne article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MarianneArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MarianneSearchParams holds the parameters of MarianneSearch (GET / POST /v2/marianne/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MarianneSearchParams struct {
+	// Keyword, a Marianne URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MarianneSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MarketingdiveArticleParams holds the parameters of MarketingdiveArticle (GET / POST /v2/marketingdive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MarketingdiveArticleParams struct {
+	// Marketing Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MarketingdiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MarketingdiveSearchParams holds the parameters of MarketingdiveSearch (GET / POST /v2/marketingdive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MarketingdiveSearchParams struct {
+	// Keyword, a Marketing Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MarketingdiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MarktplaatsAdParams holds the parameters of MarktplaatsAd (GET / POST /v2/marktplaats/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MarktplaatsAdParams struct {
+	// Ad URL or Marktplaats ad id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MarktplaatsAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MarktplaatsSearchParams holds the parameters of MarktplaatsSearch (GET / POST /v2/marktplaats/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MarktplaatsSearchParams struct {
+	// Keyword or a Marktplaats search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MarktplaatsSearchParams) params() []param {
 	if p == nil {
 		return nil
 	}
@@ -9572,6 +21527,234 @@ func (p *MediamarktSearchParams) params() []param {
 	return values
 }
 
+// MekonomenProductParams holds the parameters of MekonomenProduct (GET / POST /v2/mekonomen/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MekonomenProductParams struct {
+	// Full mekonomen.se product URL. Example: https://www.mekonomen.se/oljefilter-mahle-12669993 Default: "https://www.mekonomen.se/oljefilter-mahle-12669993".
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed part. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MekonomenProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MekonomenSearchParams holds the parameters of MekonomenSearch (GET / POST /v2/mekonomen/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MekonomenSearchParams struct {
+	// Parts keyword or a mekonomen.se search URL. Example: oljefilter Default: "oljefilter".
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed parts. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MekonomenSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MercariItemParams holds the parameters of MercariItem (GET / POST /v2/mercari/item).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MercariItemParams struct {
+	// A Mercari item URL, or an item id together with region.
+	Query string `json:"query" api:"query,required"`
+	// Storefront used when query is only an id. A URL already selects the region.
+	Region *string `json:"region" api:"region"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MercariItemParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MercariSearchParams holds the parameters of MercariSearch (GET / POST /v2/mercari/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MercariSearchParams struct {
+	// A keyword or a Mercari search URL. The URL selects the storefront.
+	Query string `json:"query" api:"query,required"`
+	// Storefront for a bare keyword. A URL already selects the region.
+	Region *string `json:"region" api:"region"`
+	// pageToken from pagination.next. Leave empty for the first page.
+	Page *string `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MercariSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MicrolaunchProductParams holds the parameters of MicrolaunchProduct (GET / POST /v2/microlaunch/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MicrolaunchProductParams struct {
+	// A Microlaunch launch URL or slug.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MicrolaunchProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MicrolaunchSearchParams holds the parameters of MicrolaunchSearch (GET / POST /v2/microlaunch/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MicrolaunchSearchParams struct {
+	// A keyword or a Microlaunch tag or listing URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MicrolaunchSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // MicromaniaProductParams holds the parameters of MicromaniaProduct (GET / POST /v2/micromania/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type MicromaniaProductParams struct {
@@ -9640,6 +21823,39 @@ func (p *MicromaniaSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MilanunciosSearchParams holds the parameters of MilanunciosSearch (GET / POST /v2/milanuncios/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MilanunciosSearchParams struct {
+	// Keyword or a Milanuncios search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MilanunciosSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -9744,6 +21960,77 @@ func (p *MobileSearchParams) params() []param {
 	return values
 }
 
+// MongabayArticleParams holds the parameters of MongabayArticle (GET / POST /v2/mongabay/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MongabayArticleParams struct {
+	// Mongabay article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MongabayArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MongabaySearchParams holds the parameters of MongabaySearch (GET / POST /v2/mongabay/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MongabaySearchParams struct {
+	// Keyword, a Mongabay URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MongabaySearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // MoreleProductParams holds the parameters of MoreleProduct (GET / POST /v2/morele/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type MoreleProductParams struct {
@@ -9825,6 +22112,148 @@ func (p *MoreleSearchParams) params() []param {
 	return values
 }
 
+// MotherjonesArticleParams holds the parameters of MotherjonesArticle (GET / POST /v2/motherjones/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MotherjonesArticleParams struct {
+	// Mother Jones article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MotherjonesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MotherjonesSearchParams holds the parameters of MotherjonesSearch (GET / POST /v2/motherjones/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MotherjonesSearchParams struct {
+	// Keyword, a Mother Jones URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MotherjonesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Motor1ArticleParams holds the parameters of Motor1Article (GET / POST /v2/motor1/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Motor1ArticleParams struct {
+	// Motor1 article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Motor1ArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Motor1SearchParams holds the parameters of Motor1Search (GET / POST /v2/motor1/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Motor1SearchParams struct {
+	// Keyword, a Motor1 URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Motor1SearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // MrbricolageSuggestParams holds the parameters of MrbricolageSuggest (GET / POST /v2/mrbricolage/suggest).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type MrbricolageSuggestParams struct {
@@ -9845,6 +22274,262 @@ func (p *MrbricolageSuggestParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MscSearchParams holds the parameters of MscSearch (GET / POST /v2/msc/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MscSearchParams struct {
+	// Empty opens the market search. A full https URL must stay on that market host and on a /search path. Any other value returns 400.
+	Query *string `json:"query" api:"query"`
+	// Result page, starting at 1. The site reads ?page=. Zero or a negative value returns 400.
+	Page *float64 `json:"page" api:"page"`
+	// Market when query is empty. en_US is the default. Also en_GB, fr_FR, de_DE, de_AT, es_ES and it_IT. A URL on another MSC host returns 400 when locale names a different market. An unknown value returns 400.
+	Locale *string `json:"locale" api:"locale"`
+	// Return the rendered HTML instead of the parsed listing.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MscSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MyntraProductParams holds the parameters of MyntraProduct (GET / POST /v2/myntra/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MyntraProductParams struct {
+	// Myntra product URL ending in /buy.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MyntraProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// MyntraSearchParams holds the parameters of MyntraSearch (GET / POST /v2/myntra/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type MyntraSearchParams struct {
+	// Keyword or a Myntra search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *MyntraSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NationalmortgagenewsArticleParams holds the parameters of NationalmortgagenewsArticle (GET / POST /v2/nationalmortgagenews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NationalmortgagenewsArticleParams struct {
+	// National Mortgage News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NationalmortgagenewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NationalmortgagenewsSearchParams holds the parameters of NationalmortgagenewsSearch (GET / POST /v2/nationalmortgagenews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NationalmortgagenewsSearchParams struct {
+	// Keyword, a National Mortgage News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NationalmortgagenewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NbcnewsArticleParams holds the parameters of NbcnewsArticle (GET / POST /v2/nbcnews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NbcnewsArticleParams struct {
+	// NBC News article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NbcnewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NbcnewsSearchParams holds the parameters of NbcnewsSearch (GET / POST /v2/nbcnews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NbcnewsSearchParams struct {
+	// Keyword, a NBC News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NbcnewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -9939,6 +22624,186 @@ func (p *NeweggSearchParams) params() []param {
 	return values
 }
 
+// News24ArticleParams holds the parameters of News24Article (GET / POST /v2/news24/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type News24ArticleParams struct {
+	// News24 article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *News24ArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// News24SearchParams holds the parameters of News24Search (GET / POST /v2/news24/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type News24SearchParams struct {
+	// Keyword, a News24 URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *News24SearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NewsweekArticleParams holds the parameters of NewsweekArticle (GET / POST /v2/newsweek/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NewsweekArticleParams struct {
+	// Newsweek article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NewsweekArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NewsweekSearchParams holds the parameters of NewsweekSearch (GET / POST /v2/newsweek/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NewsweekSearchParams struct {
+	// Keyword, a Newsweek URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NewsweekSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NikeProductParams holds the parameters of NikeProduct (GET / POST /v2/nike/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NikeProductParams struct {
+	// Nike product URL whose path contains /t/.
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NikeProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // NorthdataCompanyParams holds the parameters of NorthdataCompany (GET / POST /v2/northdata/company).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type NorthdataCompanyParams struct {
@@ -10014,6 +22879,148 @@ func (p *NorthdataSearchParams) params() []param {
 	}
 	if p.Domain != nil {
 		values = append(values, param{"domain", *p.Domain})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NosArticleParams holds the parameters of NosArticle (GET / POST /v2/nos/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NosArticleParams struct {
+	// NOS article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NosArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NosSearchParams holds the parameters of NosSearch (GET / POST /v2/nos/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NosSearchParams struct {
+	// Keyword, a NOS URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NosSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NovethicArticleParams holds the parameters of NovethicArticle (GET / POST /v2/novethic/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NovethicArticleParams struct {
+	// Novethic article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NovethicArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NovethicSearchParams holds the parameters of NovethicSearch (GET / POST /v2/novethic/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NovethicSearchParams struct {
+	// Keyword, a Novethic URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NovethicSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -10146,6 +23153,148 @@ func (p *NPISearchParams) params() []param {
 	return values
 }
 
+// NprArticleParams holds the parameters of NprArticle (GET / POST /v2/npr/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NprArticleParams struct {
+	// NPR article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NprArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NprSearchParams holds the parameters of NprSearch (GET / POST /v2/npr/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NprSearchParams struct {
+	// Keyword, a NPR URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NprSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NypostArticleParams holds the parameters of NypostArticle (GET / POST /v2/nypost/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NypostArticleParams struct {
+	// New York Post article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NypostArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// NypostSearchParams holds the parameters of NypostSearch (GET / POST /v2/nypost/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type NypostSearchParams struct {
+	// Keyword, a New York Post URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *NypostSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // OceanioSearchParams holds the parameters of OceanioSearch (GET / POST /v2/oceanio/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type OceanioSearchParams struct {
@@ -10179,12 +23328,45 @@ func (p *OceanioSearchParams) params() []param {
 	return values
 }
 
+// OfferupSearchParams holds the parameters of OfferupSearch (GET / POST /v2/offerup/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type OfferupSearchParams struct {
+	// Keyword or an OfferUp search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *OfferupSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // OlxAdParams holds the parameters of OlxAd (GET / POST /v2/olx/ad).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type OlxAdParams struct {
 	// OLX listing URL.
 	Query string `json:"query" api:"query,required"`
-	// Ignored when query is a full URL. The host selects the country.
+	// Ignored when query is a full URL. The host selects the country, for example br for olx.com.br.
 	Region *string `json:"region" api:"region"`
 	// When true, return raw HTML.
 	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
@@ -10222,10 +23404,78 @@ func (p *OlxAdParams) params() []param {
 	return values
 }
 
-// OlxProductParams holds the parameters of OlxProduct (GET / POST /v2/olx/product).
+// OlxSearchParams holds the parameters of OlxSearch (GET / POST /v2/olx/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
-type OlxProductParams struct {
-	// Full URL of the OLX listing page to retrieve. Must be a valid olx.com.br listing URL. Example 1:
+type OlxSearchParams struct {
+	// Keyword or OLX search URL.
+	Query string `json:"query" api:"query,required"`
+	// Country code. Default pl. Ignored when query is a full URL.
+	Region *string `json:"region" api:"region"`
+	// Page number from 1. Page 2 does not repeat page 1 listing ids.
+	Page *float64 `json:"page" api:"page"`
+	// OLX Brazil only. Keep listings with one OLX Guarantee benefit. One value at a time.
+	Benefit *string `json:"benefit" api:"benefit"`
+	// Order of the results. newest puts the latest listings first. Empty keeps the OLX relevance order.
+	Sort *string `json:"sort" api:"sort"`
+	// Lowest price in the local currency. OLX Brazil filters whole reais, so decimals round down.
+	MinPrice *float64 `json:"min_price" api:"min_price"`
+	// Highest price in the local currency. OLX Brazil filters whole reais, so decimals round up. Must not be below min_price.
+	MaxPrice *float64 `json:"max_price" api:"max_price"`
+	// When true, return raw HTML.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *OlxSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 11)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Benefit != nil {
+		values = append(values, param{"benefit", *p.Benefit})
+	}
+	if p.Sort != nil {
+		values = append(values, param{"sort", *p.Sort})
+	}
+	if p.MinPrice != nil {
+		values = append(values, param{"min_price", *p.MinPrice})
+	}
+	if p.MaxPrice != nil {
+		values = append(values, param{"max_price", *p.MaxPrice})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// OpenhuntsProductParams holds the parameters of OpenhuntsProduct (GET / POST /v2/openhunts/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type OpenhuntsProductParams struct {
+	// An OpenHunts project URL or slug.
 	Query string `json:"query" api:"query,required"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -10235,7 +23485,7 @@ type OlxProductParams struct {
 	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
 }
 
-func (p *OlxProductParams) params() []param {
+func (p *OpenhuntsProductParams) params() []param {
 	if p == nil {
 		return nil
 	}
@@ -10255,27 +23505,11 @@ func (p *OlxProductParams) params() []param {
 	return values
 }
 
-// OlxSearchParams holds the parameters of OlxSearch (GET / POST /v2/olx/search).
+// OpenhuntsSearchParams holds the parameters of OpenhuntsSearch (GET / POST /v2/openhunts/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
-type OlxSearchParams struct {
-	// Search keyword or phrase, as you would type it in the OLX search bar. Supports Portuguese terms for Brazilian inventory.
+type OpenhuntsSearchParams struct {
+	// The OpenHunts homepage, a category URL, a trending URL, or a keyword.
 	Query string `json:"query" api:"query,required"`
-	// OLX category slug to restrict results to a specific vertical. Common values:
-	Category *string `json:"category" api:"category"`
-	// Brazilian state abbreviation to filter results geographically.
-	State *string `json:"state" api:"state"`
-	// City slug to narrow results to a specific municipality. Use lowercase with hyphens.
-	City *string `json:"city" api:"city"`
-	// Minimum listing price in BRL.
-	MinPrice *float64 `json:"min_price" api:"min_price"`
-	// Maximum listing price in BRL.
-	MaxPrice *float64 `json:"max_price" api:"max_price"`
-	// Filter by seller type.
-	SellerType *string `json:"seller_type" api:"seller_type"`
-	// Sort order for results. Default: "relevance".
-	Sort *string `json:"sort" api:"sort"`
-	// Page number for paginated results. Default: 1. Default: 1.
-	Page *float64 `json:"page" api:"page"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
 	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
@@ -10284,37 +23518,104 @@ type OlxSearchParams struct {
 	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
 }
 
-func (p *OlxSearchParams) params() []param {
+func (p *OpenhuntsSearchParams) params() []param {
 	if p == nil {
 		return nil
 	}
-	values := make([]param, 0, 12)
+	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
 	}
-	if p.Category != nil {
-		values = append(values, param{"category", *p.Category})
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
 	}
-	if p.State != nil {
-		values = append(values, param{"state", *p.State})
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
 	}
-	if p.City != nil {
-		values = append(values, param{"city", *p.City})
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
 	}
-	if p.MinPrice != nil {
-		values = append(values, param{"min_price", *p.MinPrice})
+	return values
+}
+
+// OpistoProductParams holds the parameters of OpistoProduct (GET / POST /v2/opisto/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type OpistoProductParams struct {
+	// Product URL or a numeric Opisto id. A search URL returns 400. A bare id uses region (default fr).
+	Query string `json:"query" api:"query,required"`
+	// Storefront when query is a bare id: fr (default), es or it. Ignored when query is a URL. Any other value returns 400.
+	Region *string `json:"region" api:"region"`
+	// When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *OpistoProductParams) params() []param {
+	if p == nil {
+		return nil
 	}
-	if p.MaxPrice != nil {
-		values = append(values, param{"max_price", *p.MaxPrice})
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
-	if p.SellerType != nil {
-		values = append(values, param{"seller_type", *p.SellerType})
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
 	}
-	if p.Sort != nil {
-		values = append(values, param{"sort", *p.Sort})
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// OpistoSearchParams holds the parameters of OpistoSearch (GET / POST /v2/opisto/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type OpistoSearchParams struct {
+	// Keyword, or a full Opisto search URL. A product URL returns 400. A keyword is searched on region (default fr). A full URL selects its own market and region is ignored. URL-encode this value when it contains ? or &, or send it in a POST JSON body.
+	Query string `json:"query" api:"query,required"`
+	// Page number, from 1. Overrides the page already present in the path (page-2 or pagina-2). Omit it to keep the URL page, or to request page 1 for a keyword.
+	Page *float64 `json:"page" api:"page"`
+	// Storefront for a keyword: fr (default), es or it. Ignored when query is a full URL. Any other value returns 400.
+	Region *string `json:"region" api:"region"`
+	// When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *OpistoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -10414,10 +23715,81 @@ func (p *OscaroSearchParams) params() []param {
 	return values
 }
 
+// OuestfranceArticleParams holds the parameters of OuestfranceArticle (GET / POST /v2/ouestfrance/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type OuestfranceArticleParams struct {
+	// Ouest-France article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *OuestfranceArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// OuestfranceSearchParams holds the parameters of OuestfranceSearch (GET / POST /v2/ouestfrance/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type OuestfranceSearchParams struct {
+	// Keyword, a Ouest-France URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *OuestfranceSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // OvokoAdParams holds the parameters of OvokoAd (GET / POST /v2/ovoko/ad).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type OvokoAdParams struct {
-	// Full Ovoko listing URL. The last path segment must be a SKU slug (example: qbb17557-95c827460c-porsche-macan-...) or a known product prefix.
+	// Full Ovoko or RRR.lt listing URL, such as a Search results[].url. Ad does not search: an OEM number, a title or a SKU alone returns 400.
 	Query string `json:"query" api:"query,required"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -10450,7 +23822,7 @@ func (p *OvokoAdParams) params() []param {
 // OvokoSearchParams holds the parameters of OvokoSearch (GET / POST /v2/ovoko/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type OvokoSearchParams struct {
-	// Full Ovoko search URL. Only search pages are accepted (not category, catalog, or offer pages).
+	// Full Ovoko or RRR.lt search URL. Put the OEM number or keywords in q. A bare OEM number returns 400.
 	Query string `json:"query" api:"query,required"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -10659,6 +24031,143 @@ type PatreonSearchParams struct {
 }
 
 func (p *PatreonSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PcgamerArticleParams holds the parameters of PcgamerArticle (GET / POST /v2/pcgamer/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PcgamerArticleParams struct {
+	// PC Gamer article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PcgamerArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PcgamerSearchParams holds the parameters of PcgamerSearch (GET / POST /v2/pcgamer/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PcgamerSearchParams struct {
+	// Keyword, a PC Gamer URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PcgamerSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PeerlistLaunchParams holds the parameters of PeerlistLaunch (GET / POST /v2/peerlist/launch).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PeerlistLaunchParams struct {
+	// A Peerlist project URL, handle/project/slug, or a project slug from the current Launchpad week.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PeerlistLaunchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PeerlistSearchParams holds the parameters of PeerlistSearch (GET / POST /v2/peerlist/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PeerlistSearchParams struct {
+	// A keyword, or a Peerlist Launchpad URL. A keyword filters the current week. Put page on the URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PeerlistSearchParams) params() []param {
 	if p == nil {
 		return nil
 	}
@@ -11035,6 +24544,143 @@ func (p *PointpSearchParams) params() []param {
 	return values
 }
 
+// PolygonArticleParams holds the parameters of PolygonArticle (GET / POST /v2/polygon/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PolygonArticleParams struct {
+	// Polygon article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PolygonArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PolygonSearchParams holds the parameters of PolygonSearch (GET / POST /v2/polygon/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PolygonSearchParams struct {
+	// Keyword, a Polygon URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PolygonSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PoshmarkProductParams holds the parameters of PoshmarkProduct (GET / POST /v2/poshmark/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PoshmarkProductParams struct {
+	// Listing URL or a 24-character listing id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PoshmarkProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PoshmarkSearchParams holds the parameters of PoshmarkSearch (GET / POST /v2/poshmark/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PoshmarkSearchParams struct {
+	// Keyword or a Poshmark search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PoshmarkSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // PrnewswireArticleParams holds the parameters of PrnewswireArticle (GET / POST /v2/prnewswire/article).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type PrnewswireArticleParams struct {
@@ -11139,6 +24785,77 @@ func (p *ProducthuntProductInfoParams) params() []param {
 	return values
 }
 
+// PropublicaArticleParams holds the parameters of PropublicaArticle (GET / POST /v2/propublica/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PropublicaArticleParams struct {
+	// ProPublica article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PropublicaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PropublicaSearchParams holds the parameters of PropublicaSearch (GET / POST /v2/propublica/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PropublicaSearchParams struct {
+	// Keyword, a ProPublica URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PropublicaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // ProshopProductParams holds the parameters of ProshopProduct (GET / POST /v2/proshop/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type ProshopProductParams struct {
@@ -11207,6 +24924,163 @@ func (p *ProshopSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PumaProductParams holds the parameters of PumaProduct (GET / POST /v2/puma/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PumaProductParams struct {
+	// Product URL on eu.puma.com or us.puma.com, or a style number such as 399781.
+	Query string `json:"query" api:"query,required"`
+	// Store country: fr (default) or us. Ignored when query is a full Puma URL. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PumaProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// PumaSearchParams holds the parameters of PumaSearch (GET / POST /v2/puma/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type PumaSearchParams struct {
+	// Keyword or a search URL on eu.puma.com or us.puma.com.
+	Query string `json:"query" api:"query,required"`
+	// Store country: fr (default) or us. Ignored when query is a full Puma URL. Default: "fr".
+	Country *string `json:"country" api:"country"`
+	// Page number. Only the first page exists. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *PumaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// QuokaAdParams holds the parameters of QuokaAd (GET / POST /v2/quoka/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type QuokaAdParams struct {
+	// Quoka ad URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *QuokaAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// QuokaSearchParams holds the parameters of QuokaSearch (GET / POST /v2/quoka/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type QuokaSearchParams struct {
+	// Keyword or a Quoka search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *QuokaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -11643,6 +25517,432 @@ func (p *ReicheltSearchParams) params() []param {
 	return values
 }
 
+// ReporterreArticleParams holds the parameters of ReporterreArticle (GET / POST /v2/reporterre/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ReporterreArticleParams struct {
+	// Reporterre article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ReporterreArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ReporterreSearchParams holds the parameters of ReporterreSearch (GET / POST /v2/reporterre/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ReporterreSearchParams struct {
+	// Keyword, a Reporterre URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ReporterreSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RepubblicaArticleParams holds the parameters of RepubblicaArticle (GET / POST /v2/repubblica/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RepubblicaArticleParams struct {
+	// la Repubblica article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RepubblicaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RepubblicaSearchParams holds the parameters of RepubblicaSearch (GET / POST /v2/repubblica/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RepubblicaSearchParams struct {
+	// Keyword, a la Repubblica URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RepubblicaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ResponsiblestatecraftArticleParams holds the parameters of ResponsiblestatecraftArticle (GET / POST /v2/responsiblestatecraft/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ResponsiblestatecraftArticleParams struct {
+	// Responsible Statecraft article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ResponsiblestatecraftArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ResponsiblestatecraftSearchParams holds the parameters of ResponsiblestatecraftSearch (GET / POST /v2/responsiblestatecraft/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ResponsiblestatecraftSearchParams struct {
+	// Keyword, a Responsible Statecraft URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ResponsiblestatecraftSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RestaurantdiveArticleParams holds the parameters of RestaurantdiveArticle (GET / POST /v2/restaurantdive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RestaurantdiveArticleParams struct {
+	// Restaurant Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RestaurantdiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RestaurantdiveSearchParams holds the parameters of RestaurantdiveSearch (GET / POST /v2/restaurantdive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RestaurantdiveSearchParams struct {
+	// Keyword, a Restaurant Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RestaurantdiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RetaildiveArticleParams holds the parameters of RetaildiveArticle (GET / POST /v2/retaildive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RetaildiveArticleParams struct {
+	// Retail Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RetaildiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RetaildiveSearchParams holds the parameters of RetaildiveSearch (GET / POST /v2/retaildive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RetaildiveSearchParams struct {
+	// Keyword, a Retail Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RetaildiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ReutersArticleParams holds the parameters of ReutersArticle (GET / POST /v2/reuters/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ReutersArticleParams struct {
+	// Reuters story URL. The path ends with the filing day.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ReutersArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ReutersSearchParams holds the parameters of ReutersSearch (GET / POST /v2/reuters/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ReutersSearchParams struct {
+	// Keyword or a Reuters site-search URL.
+	Query string `json:"query" api:"query,required"`
+	// Page number. Only page 1 is readable. The site turns results with a button, not a URL.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ReutersSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // ReverbProductParams holds the parameters of ReverbProduct (GET / POST /v2/reverb/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type ReverbProductParams struct {
@@ -11769,7 +26069,7 @@ type RexelSearchParams struct {
 	Query string `json:"query" api:"query,required"`
 	// Page number (1-based). Page 1 omits page in the URL.
 	Page *string `json:"page" api:"page"`
-	// When true, return rendered HTML instead of JSON.
+	// When true, return the page HTML instead of JSON.
 	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -11792,6 +26092,77 @@ func (p *RexelSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RfiArticleParams holds the parameters of RfiArticle (GET / POST /v2/rfi/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RfiArticleParams struct {
+	// RFI article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RfiArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RfiSearchParams holds the parameters of RfiSearch (GET / POST /v2/rfi/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RfiSearchParams struct {
+	// Keyword, a RFI URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RfiSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -11867,6 +26238,125 @@ func (p *RightmoveSearchParams) params() []param {
 	values := make([]param, 0, 6)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RockpapershotgunArticleParams holds the parameters of RockpapershotgunArticle (GET / POST /v2/rockpapershotgun/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RockpapershotgunArticleParams struct {
+	// Rock Paper Shotgun article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RockpapershotgunArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RockpapershotgunSearchParams holds the parameters of RockpapershotgunSearch (GET / POST /v2/rockpapershotgun/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RockpapershotgunSearchParams struct {
+	// Keyword, a Rock Paper Shotgun URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RockpapershotgunSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RoyalcaribbeanSearchParams holds the parameters of RoyalcaribbeanSearch (GET / POST /v2/royalcaribbean/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RoyalcaribbeanSearchParams struct {
+	// A royalcaribbean.com/cruises URL. Blank opens the market selected by locale.
+	Query *string `json:"query" api:"query"`
+	// Market. en_US (default), en_GB, en_AU, en_CA, en_IE, de_DE, fr_FR, it_IT, or nl_NL. Default: "en_US".
+	Locale *string `json:"locale" api:"locale"`
+	// Page number. The rendered listing is the first window of 10. A value above 1 returns 404.
+	Page *float64 `json:"page" api:"page"`
+	// Return the rendered HTML instead of the parsed search. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RoyalcaribbeanSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Locale != nil {
+		values = append(values, param{"locale", *p.Locale})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -11967,6 +26457,531 @@ func (p *RsonlineSearchParams) params() []param {
 	return values
 }
 
+// RtbfArticleParams holds the parameters of RtbfArticle (GET / POST /v2/rtbf/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RtbfArticleParams struct {
+	// RTBF article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RtbfArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RtbfSearchParams holds the parameters of RtbfSearch (GET / POST /v2/rtbf/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RtbfSearchParams struct {
+	// Keyword, a RTBF URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RtbfSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RtsArticleParams holds the parameters of RtsArticle (GET / POST /v2/rts/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RtsArticleParams struct {
+	// RTS article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RtsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RtsSearchParams holds the parameters of RtsSearch (GET / POST /v2/rts/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RtsSearchParams struct {
+	// Keyword, a RTS URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RtsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RusiArticleParams holds the parameters of RusiArticle (GET / POST /v2/rusi/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RusiArticleParams struct {
+	// RUSI article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RusiArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// RusiSearchParams holds the parameters of RusiSearch (GET / POST /v2/rusi/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type RusiSearchParams struct {
+	// Keyword, a RUSI URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *RusiSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SaashubAlternativesParams holds the parameters of SaashubAlternatives (GET / POST /v2/saashub/alternatives).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SaashubAlternativesParams struct {
+	// Product slug or SaaSHub URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SaashubAlternativesParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SaashubProductParams holds the parameters of SaashubProduct (GET / POST /v2/saashub/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SaashubProductParams struct {
+	// Product slug or SaaSHub URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SaashubProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SaashubSearchParams holds the parameters of SaashubSearch (GET / POST /v2/saashub/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SaashubSearchParams struct {
+	// Keyword, product slug, or SaaSHub URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SaashubSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ScmpArticleParams holds the parameters of ScmpArticle (GET / POST /v2/scmp/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ScmpArticleParams struct {
+	// South China Morning Post article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ScmpArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ScmpSearchParams holds the parameters of ScmpSearch (GET / POST /v2/scmp/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ScmpSearchParams struct {
+	// Keyword, a South China Morning Post URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ScmpSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ScotusblogArticleParams holds the parameters of ScotusblogArticle (GET / POST /v2/scotusblog/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ScotusblogArticleParams struct {
+	// SCOTUSblog article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ScotusblogArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ScotusblogSearchParams holds the parameters of ScotusblogSearch (GET / POST /v2/scotusblog/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ScotusblogSearchParams struct {
+	// Keyword, a SCOTUSblog URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ScotusblogSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SecurityweekArticleParams holds the parameters of SecurityweekArticle (GET / POST /v2/securityweek/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SecurityweekArticleParams struct {
+	// SecurityWeek article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SecurityweekArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SecurityweekSearchParams holds the parameters of SecurityweekSearch (GET / POST /v2/securityweek/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SecurityweekSearchParams struct {
+	// Keyword, a SecurityWeek URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SecurityweekSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // SeekJobParams holds the parameters of SeekJob (GET / POST /v2/seek/job).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SeekJobParams struct {
@@ -12038,10 +27053,81 @@ func (p *SeekSearchParams) params() []param {
 	return values
 }
 
+// SeekingalphaArticleParams holds the parameters of SeekingalphaArticle (GET / POST /v2/seekingalpha/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SeekingalphaArticleParams struct {
+	// Seeking Alpha article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SeekingalphaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SeekingalphaSearchParams holds the parameters of SeekingalphaSearch (GET / POST /v2/seekingalpha/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SeekingalphaSearchParams struct {
+	// Keyword, a Seeking Alpha URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SeekingalphaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // SelogerAgencyParams holds the parameters of SelogerAgency (GET / POST /v2/seloger/agency).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SelogerAgencyParams struct {
-	// A valid SeLoger agency profile URL.
+	// A SeLoger agency profile URL (for example provider.profile_url from a search result), a SeLoger agency ID or a legacy numeric agency ID.
 	Query string `json:"query" api:"query,required"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -12074,9 +27160,9 @@ func (p *SelogerAgencyParams) params() []param {
 // SelogerAgencyRentParams holds the parameters of SelogerAgencyRent (GET / POST /v2/seloger/agency/rent).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SelogerAgencyRentParams struct {
-	// A valid SeLoger agency ID.
+	// The SeLoger agency to list, as one of:
 	Query string `json:"query" api:"query,required"`
-	// Page number for paginating through the agency's rental listings. Default: 1.
+	// Page number, 20 listings per page. A page past the last one returns an empty results array. Default: 1.
 	Page *float64 `json:"page" api:"page"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -12112,9 +27198,9 @@ func (p *SelogerAgencyRentParams) params() []param {
 // SelogerAgencySaleParams holds the parameters of SelogerAgencySale (GET / POST /v2/seloger/agency/sale).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SelogerAgencySaleParams struct {
-	// A valid SeLoger agency ID.
+	// The SeLoger agency to list, as one of:
 	Query string `json:"query" api:"query,required"`
-	// Page number for paginating through the agency's sale listings. Default: 1.
+	// Page number, 20 listings per page. A page past the last one returns an empty results array. Default: 1.
 	Page *float64 `json:"page" api:"page"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -12150,7 +27236,7 @@ func (p *SelogerAgencySaleParams) params() []param {
 // SelogerPropertyParams holds the parameters of SelogerProperty (GET / POST /v2/seloger/property).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SelogerPropertyParams struct {
-	// A valid SeLoger property listing URL.
+	// A SeLoger property listing URL, for example the url field of a search result whose portal is seloger.
 	Query string `json:"query" api:"query,required"`
 	// Whether to return the raw HTML source of the property page instead of parsed JSON data. Default: false.
 	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
@@ -12188,7 +27274,7 @@ func (p *SelogerPropertyParams) params() []param {
 // SelogerSearchParams holds the parameters of SelogerSearch (GET / POST /v2/seloger/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SelogerSearchParams struct {
-	// A valid SeLoger search results URL. Any SeLoger search page URL with filters is supported: location, property type, price range, surface, and number of rooms can all be embedded in the URL.
+	// A SeLoger search results URL. Run a search on seloger.com and copy the URL of the results page: location, property type, price, surface and rooms filters are all applied.
 	Query string `json:"query" api:"query,required"`
 	// Whether to return the raw HTML source of the search results page instead of parsed JSON data. Default: false.
 	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
@@ -12301,6 +27387,72 @@ func (p *SephoraSearchParams) params() []param {
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SheinProductParams holds the parameters of SheinProduct (GET / POST /v2/shein/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SheinProductParams struct {
+	// SHEIN product URL or goods id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SheinProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SheinSearchParams holds the parameters of SheinSearch (GET / POST /v2/shein/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SheinSearchParams struct {
+	// Keyword or a SHEIN search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SheinSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -12499,6 +27651,77 @@ func (p *ShopifyProductParams) params() []param {
 	return values
 }
 
+// SiArticleParams holds the parameters of SiArticle (GET / POST /v2/si/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SiArticleParams struct {
+	// Sports Illustrated article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SiArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SiSearchParams holds the parameters of SiSearch (GET / POST /v2/si/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SiSearchParams struct {
+	// Keyword, a Sports Illustrated URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SiSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // SimilarwebDomainParams holds the parameters of SimilarwebDomain (GET / POST /v2/similarweb/domain).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SimilarwebDomainParams struct {
@@ -12565,6 +27788,239 @@ func (p *SimilarwebSearchParams) params() []param {
 	return values
 }
 
+// SkruvatProductParams holds the parameters of SkruvatProduct (GET / POST /v2/skruvat/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SkruvatProductParams struct {
+	// Product URL, or a path on the shop selected by region. Example: https://www.skruvat.se/reservdelar/filter-service/oljefilter/oljefilter-p1183559
+	Query string `json:"query" api:"query,required"`
+	// Shop country when query is a path: se, no, dk, or fi. Default se. Example: se Default: "se".
+	Region *string `json:"region" api:"region"`
+	// Return the page HTML instead of the parsed product. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SkruvatProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SkruvatSearchParams holds the parameters of SkruvatSearch (GET / POST /v2/skruvat/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SkruvatSearchParams struct {
+	// Part keyword or a Skruvat search URL. Example: oljefilter
+	Query string `json:"query" api:"query,required"`
+	// Shop country: se, no, dk, or fi. Default se. Example: se Default: "se".
+	Region *string `json:"region" api:"region"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SkruvatSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SlateArticleParams holds the parameters of SlateArticle (GET / POST /v2/slate/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SlateArticleParams struct {
+	// Slate article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SlateArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SlateSearchParams holds the parameters of SlateSearch (GET / POST /v2/slate/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SlateSearchParams struct {
+	// Keyword, a Slate URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SlateSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SmhArticleParams holds the parameters of SmhArticle (GET / POST /v2/smh/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SmhArticleParams struct {
+	// Sydney Morning Herald article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SmhArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SmhSearchParams holds the parameters of SmhSearch (GET / POST /v2/smh/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SmhSearchParams struct {
+	// Keyword, a Sydney Morning Herald URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SmhSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // SnapedaProductParams holds the parameters of SnapedaProduct (GET / POST /v2/snapeda/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type SnapedaProductParams struct {
@@ -12610,7 +28066,7 @@ type SnapedaSearchParams struct {
 	Query string `json:"query" api:"query,required"`
 	// 1-based page number override (default: read from URL or 1). SnapEDA returns 20 results per page.
 	Page *float64 `json:"page" api:"page"`
-	// When true, return the raw rendered HTML as {"result": "..."} instead of structured JSON. Defaults to false.
+	// When true, return the raw search response as {"result": "..."} instead of structured JSON. Defaults to false.
 	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -12630,6 +28086,115 @@ func (p *SnapedaSearchParams) params() []param {
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SpiegelArticleParams holds the parameters of SpiegelArticle (GET / POST /v2/spiegel/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SpiegelArticleParams struct {
+	// Der Spiegel article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SpiegelArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SpiegelSearchParams holds the parameters of SpiegelSearch (GET / POST /v2/spiegel/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SpiegelSearchParams struct {
+	// Keyword, a Der Spiegel URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SpiegelSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// StadiumgoodsProductParams holds the parameters of StadiumgoodsProduct (GET / POST /v2/stadiumgoods/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type StadiumgoodsProductParams struct {
+	// Product handle, for example 9060-triple-black-140077, or a stadiumgoods.com product URL.
+	Query string `json:"query" api:"query,required"`
+	// Return the Shopify JSON instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *StadiumgoodsProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.ReturnPageSource != nil {
 		values = append(values, param{"return_page_source", *p.ReturnPageSource})
@@ -12780,6 +28345,77 @@ func (p *StarbucksSearchParams) params() []param {
 	return values
 }
 
+// StatnewsArticleParams holds the parameters of StatnewsArticle (GET / POST /v2/statnews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type StatnewsArticleParams struct {
+	// STAT News article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *StatnewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// StatnewsSearchParams holds the parameters of StatnewsSearch (GET / POST /v2/statnews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type StatnewsSearchParams struct {
+	// Keyword, a STAT News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *StatnewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // StatsParams holds the parameters of Stats (GET /v2/stats).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type StatsParams struct {
@@ -12799,6 +28435,92 @@ func (p *StatsParams) params() []param {
 	}
 	if p.Path != nil {
 		values = append(values, param{"path", *p.Path})
+	}
+	return values
+}
+
+// SteamProductParams holds the parameters of SteamProduct (GET / POST /v2/steam/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SteamProductParams struct {
+	// App id or a store.steampowered.com app URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional two-letter country code. us returns dollars and gb returns pounds.
+	Cc *string `json:"cc" api:"cc"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SteamProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Cc != nil {
+		values = append(values, param{"cc", *p.Cc})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SteamSearchParams holds the parameters of SteamSearch (GET / POST /v2/steam/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SteamSearchParams struct {
+	// Keyword or a store.steampowered.com search URL.
+	Query string `json:"query" api:"query,required"`
+	// Optional two-letter country code. us returns dollars and gb returns pounds.
+	Cc *string `json:"cc" api:"cc"`
+	// Return the page HTML instead of the parsed JSON. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SteamSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Cc != nil {
+		values = append(values, param{"cc", *p.Cc})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
 	}
 	return values
 }
@@ -12889,7 +28611,7 @@ func (p *StockxSearchParams) params() []param {
 type StockxTrendsParams struct {
 	// StockX product category to retrieve trending items for.
 	Query string `json:"query" api:"query,required"`
-	// Sort order for trending results. Default: "featured".
+	// Sort order for trending results. Default: "release_date".
 	SortBy *string `json:"sort_by" api:"sort_by"`
 	// Country code for localized trending data. Default: "US".
 	Country *string `json:"country" api:"country"`
@@ -12914,6 +28636,77 @@ func (p *StockxTrendsParams) params() []param {
 	}
 	if p.Country != nil {
 		values = append(values, param{"country", *p.Country})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// StraitstimesArticleParams holds the parameters of StraitstimesArticle (GET / POST /v2/straitstimes/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type StraitstimesArticleParams struct {
+	// The Straits Times article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *StraitstimesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// StraitstimesSearchParams holds the parameters of StraitstimesSearch (GET / POST /v2/straitstimes/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type StraitstimesSearchParams struct {
+	// Keyword, a The Straits Times URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *StraitstimesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -12985,6 +28778,209 @@ func (p *StubhubSearchParams) params() []param {
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SubitoAdParams holds the parameters of SubitoAd (GET / POST /v2/subito/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SubitoAdParams struct {
+	// Subito ad URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SubitoAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SubitoSearchParams holds the parameters of SubitoSearch (GET / POST /v2/subito/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SubitoSearchParams struct {
+	// Keyword or a Subito search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SubitoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SupplychaindiveArticleParams holds the parameters of SupplychaindiveArticle (GET / POST /v2/supplychaindive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SupplychaindiveArticleParams struct {
+	// Supply Chain Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SupplychaindiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// SupplychaindiveSearchParams holds the parameters of SupplychaindiveSearch (GET / POST /v2/supplychaindive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type SupplychaindiveSearchParams struct {
+	// Keyword, a Supply Chain Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *SupplychaindiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TaaftSearchParams holds the parameters of TaaftSearch (GET / POST /v2/taaft/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TaaftSearchParams struct {
+	// Keyword or task URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TaaftSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TaaftToolParams holds the parameters of TaaftTool (GET / POST /v2/taaft/tool).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TaaftToolParams struct {
+	// Tool slug or tool URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TaaftToolParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -13154,6 +29150,77 @@ func (p *TdlrSearchParams) params() []param {
 	}
 	if p.PostalCode != nil {
 		values = append(values, param{"postal_code", *p.PostalCode})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TechcrunchArticleParams holds the parameters of TechcrunchArticle (GET / POST /v2/techcrunch/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TechcrunchArticleParams struct {
+	// TechCrunch article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TechcrunchArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TechcrunchSearchParams holds the parameters of TechcrunchSearch (GET / POST /v2/techcrunch/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TechcrunchSearchParams struct {
+	// Keyword, a TechCrunch URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TechcrunchSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
 	}
 	if p.Page != nil {
 		values = append(values, param{"page", *p.Page})
@@ -13347,6 +29414,229 @@ func (p *ThaliaSearchParams) params() []param {
 	return values
 }
 
+// ThansenProductParams holds the parameters of ThansenProduct (GET / POST /v2/thansen/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThansenProductParams struct {
+	// Full thansen.dk product URL. Example: https://www.thansen.dk/bil/reservedele/oliefilter/oliefilter/n-241938308/pn-241184421 Default: "https://www.thansen.dk/bil/reservedele/oliefilter/oliefilter/n-241938308/pn-241184421".
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed part. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThansenProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThansenSearchParams holds the parameters of ThansenSearch (GET / POST /v2/thansen/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThansenSearchParams struct {
+	// Parts keyword or a thansen.dk search URL. Example: oliefilter Default: "oliefilter".
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 1
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed parts. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThansenSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TheconversationArticleParams holds the parameters of TheconversationArticle (GET / POST /v2/theconversation/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TheconversationArticleParams struct {
+	// The Conversation article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TheconversationArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TheconversationSearchParams holds the parameters of TheconversationSearch (GET / POST /v2/theconversation/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TheconversationSearchParams struct {
+	// Keyword, a The Conversation URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TheconversationSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThediplomatArticleParams holds the parameters of ThediplomatArticle (GET / POST /v2/thediplomat/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThediplomatArticleParams struct {
+	// The Diplomat article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThediplomatArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThediplomatSearchParams holds the parameters of ThediplomatSearch (GET / POST /v2/thediplomat/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThediplomatSearchParams struct {
+	// Keyword, a The Diplomat URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThediplomatSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // TheforkRestaurantParams holds the parameters of TheforkRestaurant (GET / POST /v2/thefork/restaurant).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type TheforkRestaurantParams struct {
@@ -13400,6 +29690,574 @@ func (p *TheforkSearchParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TheguardianArticleParams holds the parameters of TheguardianArticle (GET / POST /v2/theguardian/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TheguardianArticleParams struct {
+	// The Guardian article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TheguardianArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TheguardianSearchParams holds the parameters of TheguardianSearch (GET / POST /v2/theguardian/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TheguardianSearchParams struct {
+	// Keyword, a The Guardian URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TheguardianSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThehackernewsArticleParams holds the parameters of ThehackernewsArticle (GET / POST /v2/thehackernews/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThehackernewsArticleParams struct {
+	// The Hacker News article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThehackernewsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThehackernewsSearchParams holds the parameters of ThehackernewsSearch (GET / POST /v2/thehackernews/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThehackernewsSearchParams struct {
+	// Keyword, a The Hacker News URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThehackernewsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThehillArticleParams holds the parameters of ThehillArticle (GET / POST /v2/thehill/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThehillArticleParams struct {
+	// The Hill article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThehillArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThehillSearchParams holds the parameters of ThehillSearch (GET / POST /v2/thehill/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThehillSearchParams struct {
+	// Keyword, a The Hill URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThehillSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThehinduArticleParams holds the parameters of ThehinduArticle (GET / POST /v2/thehindu/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThehinduArticleParams struct {
+	// The Hindu article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThehinduArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThehinduSearchParams holds the parameters of ThehinduSearch (GET / POST /v2/thehindu/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThehinduSearchParams struct {
+	// Keyword, a The Hindu URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThehinduSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TheinterceptArticleParams holds the parameters of TheinterceptArticle (GET / POST /v2/theintercept/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TheinterceptArticleParams struct {
+	// The Intercept article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TheinterceptArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TheinterceptSearchParams holds the parameters of TheinterceptSearch (GET / POST /v2/theintercept/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TheinterceptSearchParams struct {
+	// Keyword, a The Intercept URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TheinterceptSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TherealdealArticleParams holds the parameters of TherealdealArticle (GET / POST /v2/therealdeal/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TherealdealArticleParams struct {
+	// The Real Deal article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TherealdealArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TherealdealSearchParams holds the parameters of TherealdealSearch (GET / POST /v2/therealdeal/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TherealdealSearchParams struct {
+	// Keyword, a The Real Deal URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TherealdealSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TherecordArticleParams holds the parameters of TherecordArticle (GET / POST /v2/therecord/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TherecordArticleParams struct {
+	// The Record article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TherecordArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TherecordSearchParams holds the parameters of TherecordSearch (GET / POST /v2/therecord/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TherecordSearchParams struct {
+	// Keyword, a The Record URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TherecordSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThevergeArticleParams holds the parameters of ThevergeArticle (GET / POST /v2/theverge/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThevergeArticleParams struct {
+	// The Verge article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThevergeArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ThevergeSearchParams holds the parameters of ThevergeSearch (GET / POST /v2/theverge/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ThevergeSearchParams struct {
+	// Keyword, a The Verge URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ThevergeSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -13550,6 +30408,82 @@ func (p *TicketmasterSearchParams) params() []param {
 	return values
 }
 
+// TiktokPostInfoParams holds the parameters of TiktokPostInfo (GET / POST /v2/tiktok/post/info).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TiktokPostInfoParams struct {
+	// Full video URL on tiktok.com, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. Default is empty, which is rejected. Example: https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed video. Default false. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TiktokPostInfoParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TiktokUserInfoParams holds the parameters of TiktokUserInfo (GET / POST /v2/tiktok/user/info).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TiktokUserInfoParams struct {
+	// TikTok handle, @handle, or profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is rejected.
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed profile. Default false. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TiktokUserInfoParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // TiktoktopadsAdParams holds the parameters of TiktoktopadsAd (GET / POST /v2/tiktoktopads/ad).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type TiktoktopadsAdParams struct {
@@ -13656,6 +30590,295 @@ func (p *TiktoktopadsSearchParams) params() []param {
 	return values
 }
 
+// TimeArticleParams holds the parameters of TimeArticle (GET / POST /v2/time/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TimeArticleParams struct {
+	// Time article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TimeArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TimeSearchParams holds the parameters of TimeSearch (GET / POST /v2/time/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TimeSearchParams struct {
+	// Keyword, a Time URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TimeSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TimesofindiaArticleParams holds the parameters of TimesofindiaArticle (GET / POST /v2/timesofindia/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TimesofindiaArticleParams struct {
+	// The Times of India article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TimesofindiaArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TimesofindiaSearchParams holds the parameters of TimesofindiaSearch (GET / POST /v2/timesofindia/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TimesofindiaSearchParams struct {
+	// Keyword, a The Times of India URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TimesofindiaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TinylaunchProductParams holds the parameters of TinylaunchProduct (GET / POST /v2/tinylaunch/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TinylaunchProductParams struct {
+	// A TinyLaunch launch URL or id-slug.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TinylaunchProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TinylaunchSearchParams holds the parameters of TinylaunchSearch (GET / POST /v2/tinylaunch/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TinylaunchSearchParams struct {
+	// A TinyLaunch homepage, a week archive URL, or a keyword.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TinylaunchSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ToriAdParams holds the parameters of ToriAd (GET / POST /v2/tori/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ToriAdParams struct {
+	// Full ad URL. Example: https://www.tori.fi/recommerce/forsale/item/48144933
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed ad
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ToriAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ToriSearchParams holds the parameters of ToriSearch (GET / POST /v2/tori/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ToriSearchParams struct {
+	// Keyword or a full results URL. Example: pyora
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed listing
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ToriSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // TradeaplaneListingParams holds the parameters of TradeaplaneListing (GET / POST /v2/tradeaplane/listing).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type TradeaplaneListingParams struct {
@@ -13732,6 +30955,87 @@ func (p *TradeaplaneSearchParams) params() []param {
 	return values
 }
 
+// TraderaAdParams holds the parameters of TraderaAd (GET / POST /v2/tradera/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TraderaAdParams struct {
+	// Full tradera.com ad URL. Example: https://www.tradera.com/item/340775/763632389/fonsterlampa-taklampa-med-dekorativ-led-lampa-och-massingsfargad-sockel
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed object
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TraderaAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TraderaSearchParams holds the parameters of TraderaSearch (GET / POST /v2/tradera/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TraderaSearchParams struct {
+	// Keyword or a tradera.com search URL. Example: lampa
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed object
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TraderaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // TrustpilotCompanyInfoParams holds the parameters of TrustpilotCompanyInfo (GET / POST /v2/trustpilot/company/info).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type TrustpilotCompanyInfoParams struct {
@@ -13752,6 +31056,280 @@ func (p *TrustpilotCompanyInfoParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TuttiAdParams holds the parameters of TuttiAd (GET / POST /v2/tutti/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TuttiAdParams struct {
+	// Tutti ad URL or numeric listing id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TuttiAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TuttiSearchParams holds the parameters of TuttiSearch (GET / POST /v2/tutti/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TuttiSearchParams struct {
+	// Tutti search URL. A bare keyword is accepted only when Tutti filters the page.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TuttiSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TweedehandsAdParams holds the parameters of TweedehandsAd (GET / POST /v2/tweedehands/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TweedehandsAdParams struct {
+	// 2dehands ad URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TweedehandsAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// TweedehandsSearchParams holds the parameters of TweedehandsSearch (GET / POST /v2/tweedehands/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type TweedehandsSearchParams struct {
+	// Keyword or a 2dehands search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *TweedehandsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// UneedAlternativesParams holds the parameters of UneedAlternatives (GET / POST /v2/uneed/alternatives).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UneedAlternativesParams struct {
+	// Alternatives page URL or slug.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UneedAlternativesParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// UneedProductParams holds the parameters of UneedProduct (GET / POST /v2/uneed/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UneedProductParams struct {
+	// Uneed product URL or slug.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UneedProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// UneedSearchParams holds the parameters of UneedSearch (GET / POST /v2/uneed/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UneedSearchParams struct {
+	// Homepage URL for the products launching that day, or a keyword.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UneedSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// UniqloProductParams holds the parameters of UniqloProduct (GET / POST /v2/uniqlo/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UniqloProductParams struct {
+	// Product id such as E494543-000, or a uniqlo.com product URL.
+	Query string `json:"query" api:"query,required"`
+	// UK or FR. A URL on /uk/ or /fr/ selects the market itself. Default: "UK".
+	Country *string `json:"country" api:"country"`
+	// Return the commerce JSON instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UniqloProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -14059,6 +31637,371 @@ func (p *UsaspendingSearchParams) params() []param {
 	return values
 }
 
+// UsatodayArticleParams holds the parameters of UsatodayArticle (GET / POST /v2/usatoday/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UsatodayArticleParams struct {
+	// USA Today article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UsatodayArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// UsatodaySearchParams holds the parameters of UsatodaySearch (GET / POST /v2/usatoday/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UsatodaySearchParams struct {
+	// Keyword, a USA Today URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UsatodaySearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// UtilitydiveArticleParams holds the parameters of UtilitydiveArticle (GET / POST /v2/utilitydive/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UtilitydiveArticleParams struct {
+	// Utility Dive article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UtilitydiveArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// UtilitydiveSearchParams holds the parameters of UtilitydiveSearch (GET / POST /v2/utilitydive/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type UtilitydiveSearchParams struct {
+	// Keyword, a Utility Dive URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *UtilitydiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// V20minutesArticleParams holds the parameters of V20minutesArticle (GET / POST /v2/20minutes/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type V20minutesArticleParams struct {
+	// 20 Minutes article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *V20minutesArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// V20minutesSearchParams holds the parameters of V20minutesSearch (GET / POST /v2/20minutes/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type V20minutesSearchParams struct {
+	// Keyword, a 20 Minutes URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *V20minutesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VarietyArticleParams holds the parameters of VarietyArticle (GET / POST /v2/variety/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VarietyArticleParams struct {
+	// Variety article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VarietyArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VarietySearchParams holds the parameters of VarietySearch (GET / POST /v2/variety/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VarietySearchParams struct {
+	// Keyword, a Variety URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VarietySearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VerkkokauppaProductParams holds the parameters of VerkkokauppaProduct (GET / POST /v2/verkkokauppa/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VerkkokauppaProductParams struct {
+	// Full verkkokauppa.com product URL or numeric id. Example: https://www.verkkokauppa.com/fi/product/986497/Sony-WH-1000XM6-vastamelukuulokkeet-musta
+	Query string `json:"query" api:"query,required"`
+	// Return the shop payload instead of the parsed product. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VerkkokauppaProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VerkkokauppaSearchParams holds the parameters of VerkkokauppaSearch (GET / POST /v2/verkkokauppa/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VerkkokauppaSearchParams struct {
+	// Keyword or a full verkkokauppa.com search URL. Example: sony
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1. Example: 2
+	Page *float64 `json:"page" api:"page"`
+	// Return the shop payload instead of the parsed listing. Example: false
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VerkkokauppaSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // VestiairecollectiveProductParams holds the parameters of VestiairecollectiveProduct (GET / POST /v2/vestiairecollective/product).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type VestiairecollectiveProductParams struct {
@@ -14115,6 +32058,120 @@ type VestiairecollectiveSearchParams struct {
 }
 
 func (p *VestiairecollectiveSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Vg247ArticleParams holds the parameters of Vg247Article (GET / POST /v2/vg247/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Vg247ArticleParams struct {
+	// VG247 article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Vg247ArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// Vg247SearchParams holds the parameters of Vg247Search (GET / POST /v2/vg247/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type Vg247SearchParams struct {
+	// Keyword, a VG247 URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *Vg247SearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VikingcruisesSearchParams holds the parameters of VikingcruisesSearch (GET / POST /v2/vikingcruises/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VikingcruisesSearchParams struct {
+	// A region such as Europe or North America, or a vikingcruises.com search URL. Empty returns 400. A URL on another host returns 400. A region is sent as Regions= on the ocean cruise search. country, office, and currency on the URL leave the US dollar catalog unchanged. The Find a Cruise URL with no r…
+	Query string `json:"query" api:"query,required"`
+	// Result page. The search payload is a single list, so 1 is the only page that returns itineraries. Any other positive page returns 404. Zero or a negative value returns 400.
+	Page *float64 `json:"page" api:"page"`
+	// Return the rendered HTML instead of the parsed itineraries.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VikingcruisesSearchParams) params() []param {
 	if p == nil {
 		return nil
 	}
@@ -14264,6 +32321,158 @@ func (p *VintedUserInfoParams) params() []param {
 	return values
 }
 
+// VirginvoyagesSailingParams holds the parameters of VirginvoyagesSailing (GET / POST /v2/virginvoyages/sailing).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VirginvoyagesSailingParams struct {
+	// Required. Itinerary URL, pre-checkout URL, package code such as 4NKW, or voyage id.
+	Query string `json:"query" api:"query,required"`
+	// Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. Use the same value as on search. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT.
+	Currency *string `json:"currency" api:"currency"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VirginvoyagesSailingParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VirginvoyagesSearchParams holds the parameters of VirginvoyagesSearch (GET / POST /v2/virginvoyages/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VirginvoyagesSearchParams struct {
+	// Optional. Keyword such as Key West or Caribbean, a package code such as 4NKW, or a virginvoyages.com voyage planner URL. Caribbean matches the region even when the title does not say it. An itinerary URL belongs on the sailing endpoint.
+	Query *string `json:"query" api:"query"`
+	// Optional. Page number starting at 1. Each page returns 20 sailings. pagination.next points at the next page, or is null on the last page.
+	Page *float64 `json:"page" api:"page"`
+	// Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT.
+	Currency *string `json:"currency" api:"currency"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VirginvoyagesSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Currency != nil {
+		values = append(values, param{"currency", *p.Currency})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VivanunciosAdParams holds the parameters of VivanunciosAd (GET / POST /v2/vivanuncios/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VivanunciosAdParams struct {
+	// Listing URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VivanunciosAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// VivanunciosSearchParams holds the parameters of VivanunciosSearch (GET / POST /v2/vivanuncios/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VivanunciosSearchParams struct {
+	// A place or a full vivanuncios.com.mx results URL.
+	Query string `json:"query" api:"query,required"`
+	// Page from 1. Replaces the trailing pN token, so p1 becomes p2.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VivanunciosSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // VivarealPropertyParams holds the parameters of VivarealProperty (GET / POST /v2/vivareal/property).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type VivarealPropertyParams struct {
@@ -14345,10 +32554,10 @@ func (p *VivarealSearchParams) params() []param {
 	return values
 }
 
-// WalmartProductParams holds the parameters of WalmartProduct (GET / POST /v2/walmart/product).
+// VoxArticleParams holds the parameters of VoxArticle (GET / POST /v2/vox/article).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
-type WalmartProductParams struct {
-	// Full Walmart product page URL.
+type VoxArticleParams struct {
+	// Vox article URL.
 	Query string `json:"query" api:"query,required"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
@@ -14358,7 +32567,7 @@ type WalmartProductParams struct {
 	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
 }
 
-func (p *WalmartProductParams) params() []param {
+func (p *VoxArticleParams) params() []param {
 	if p == nil {
 		return nil
 	}
@@ -14378,11 +32587,205 @@ func (p *WalmartProductParams) params() []param {
 	return values
 }
 
+// VoxSearchParams holds the parameters of VoxSearch (GET / POST /v2/vox/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type VoxSearchParams struct {
+	// Keyword, a Vox URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *VoxSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WallapopAdParams holds the parameters of WallapopAd (GET / POST /v2/wallapop/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WallapopAdParams struct {
+	// Wallapop item URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WallapopAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WallapopSearchParams holds the parameters of WallapopSearch (GET / POST /v2/wallapop/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WallapopSearchParams struct {
+	// Keyword or a Wallapop search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WallapopSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WalmartProductParams holds the parameters of WalmartProduct (GET / POST /v2/walmart/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WalmartProductParams struct {
+	// Walmart product URL or numeric item id.
+	Query string `json:"query" api:"query,required"`
+	// When true, return {"result": html} instead of the parsed product.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WalmartProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WalmartReviewsParams holds the parameters of WalmartReviews (GET / POST /v2/walmart/reviews).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WalmartReviewsParams struct {
+	// Item id, product URL, or reviews URL.
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// Review sort.
+	Sort *string `json:"sort" api:"sort"`
+	// When true, return {"result": html} instead of the parsed reviews.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WalmartReviewsParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Sort != nil {
+		values = append(values, param{"sort", *p.Sort})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // WalmartSearchParams holds the parameters of WalmartSearch (GET / POST /v2/walmart/search).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type WalmartSearchParams struct {
-	// Full Walmart search results URL.
+	// Keyword or a Walmart search URL.
 	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// When true, return {"result": html} instead of the parsed cards.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
 	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
@@ -14395,9 +32798,68 @@ func (p *WalmartSearchParams) params() []param {
 	if p == nil {
 		return nil
 	}
-	values := make([]param, 0, 4)
+	values := make([]param, 0, 6)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WalmartSellerParams holds the parameters of WalmartSeller (GET / POST /v2/walmart/seller).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WalmartSellerParams struct {
+	// Catalog seller id or seller URL.
+	Query string `json:"query" api:"query,required"`
+	// Page number, starting at 1.
+	Page *float64 `json:"page" api:"page"`
+	// Product sort.
+	Sort *string `json:"sort" api:"sort"`
+	// Attribute filter. Separate pairs with ||.
+	Facet *string `json:"facet" api:"facet"`
+	// When true, return {"result": html} instead of the parsed seller.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WalmartSellerParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 8)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Sort != nil {
+		values = append(values, param{"sort", *p.Sort})
+	}
+	if p.Facet != nil {
+		values = append(values, param{"facet", *p.Facet})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -14436,6 +32898,148 @@ func (p *WalmartSuggestParams) params() []param {
 	}
 	if p.Zipcode != nil {
 		values = append(values, param{"zipcode", *p.Zipcode})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WarontherocksArticleParams holds the parameters of WarontherocksArticle (GET / POST /v2/warontherocks/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WarontherocksArticleParams struct {
+	// War on the Rocks article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WarontherocksArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WarontherocksSearchParams holds the parameters of WarontherocksSearch (GET / POST /v2/warontherocks/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WarontherocksSearchParams struct {
+	// Keyword, a War on the Rocks URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WarontherocksSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WashingtonpostArticleParams holds the parameters of WashingtonpostArticle (GET / POST /v2/washingtonpost/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WashingtonpostArticleParams struct {
+	// The Washington Post article URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WashingtonpostArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WashingtonpostSearchParams holds the parameters of WashingtonpostSearch (GET / POST /v2/washingtonpost/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WashingtonpostSearchParams struct {
+	// Keyword, a The Washington Post URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WashingtonpostSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -14581,6 +33185,8 @@ type WebsiteRenderingParams struct {
 	BlockAds *bool `json:"block_ads" api:"block_ads"`
 	// Maximum number of seconds to wait for the page to fully load before returning whatever has been rendered so far. Default: 30.
 	Timeout *float64 `json:"timeout" api:"timeout"`
+	// When true, return {"result": html} instead of the raw HTML string. A proxy error page is still an error and is not returned. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
 	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
 	Fields *string `json:"fields" api:"fields"`
 	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
@@ -14593,7 +33199,7 @@ func (p *WebsiteRenderingParams) params() []param {
 	if p == nil {
 		return nil
 	}
-	values := make([]param, 0, 8)
+	values := make([]param, 0, 9)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
 	}
@@ -14608,6 +33214,9 @@ func (p *WebsiteRenderingParams) params() []param {
 	}
 	if p.Timeout != nil {
 		values = append(values, param{"timeout", *p.Timeout})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -15060,6 +33669,214 @@ func (p *WellfoundCompanyInfoParams) params() []param {
 	return values
 }
 
+// WhatnotProductParams holds the parameters of WhatnotProduct (GET / POST /v2/whatnot/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WhatnotProductParams struct {
+	// Listing URL or listing id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WhatnotProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WhatnotSearchParams holds the parameters of WhatnotSearch (GET / POST /v2/whatnot/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WhatnotSearchParams struct {
+	// Keyword or a Whatnot search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WhatnotSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WillhabenAdParams holds the parameters of WillhabenAd (GET / POST /v2/willhaben/ad).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WillhabenAdParams struct {
+	// Ad URL or numeric ad id.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WillhabenAdParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WillhabenSearchParams holds the parameters of WillhabenSearch (GET / POST /v2/willhaben/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WillhabenSearchParams struct {
+	// Keyword or a willhaben search URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WillhabenSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WortenProductParams holds the parameters of WortenProduct (GET / POST /v2/worten/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WortenProductParams struct {
+	// Product URL from search.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WortenProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// WortenSearchParams holds the parameters of WortenSearch (GET / POST /v2/worten/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type WortenSearchParams struct {
+	// A keyword or a full worten.pt search URL.
+	Query string `json:"query" api:"query,required"`
+	// Page from 1. Page 2 is sent as page=2.
+	Page *float64 `json:"page" api:"page"`
+	// pt. Default: "pt".
+	Country *string `json:"country" api:"country"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *WortenSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 6)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Country != nil {
+		values = append(values, param{"country", *p.Country})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // XPostInfoParams holds the parameters of XPostInfo (GET / POST /v2/x/post/info).
 // Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
 type XPostInfoParams struct {
@@ -15171,6 +33988,148 @@ func (p *YahooSearchParams) params() []param {
 	}
 	if p.Hl != nil {
 		values = append(values, param{"hl", *p.Hl})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// YahoofinanceArticleParams holds the parameters of YahoofinanceArticle (GET / POST /v2/yahoofinance/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type YahoofinanceArticleParams struct {
+	// Yahoo Finance article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *YahoofinanceArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// YahoofinanceSearchParams holds the parameters of YahoofinanceSearch (GET / POST /v2/yahoofinance/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type YahoofinanceSearchParams struct {
+	// Keyword, a Yahoo Finance URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *YahoofinanceSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// YahoosportsArticleParams holds the parameters of YahoosportsArticle (GET / POST /v2/yahoosports/article).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type YahoosportsArticleParams struct {
+	// Yahoo Sports article URL.
+	Query string `json:"query" api:"query,required"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *YahoosportsArticleParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 4)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// YahoosportsSearchParams holds the parameters of YahoosportsSearch (GET / POST /v2/yahoosports/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type YahoosportsSearchParams struct {
+	// Keyword, a Yahoo Sports URL, or empty for the front page.
+	Query *string `json:"query" api:"query"`
+	// Page number. Starts at 1. Default: 1.
+	Page *float64 `json:"page" api:"page"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *YahoosportsSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != nil {
+		values = append(values, param{"query", *p.Query})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
@@ -15341,6 +34300,92 @@ func (p *YelpSearchParams) params() []param {
 	values := make([]param, 0, 4)
 	if p.Query != "" {
 		values = append(values, param{"query", p.Query})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ZalandoProductParams holds the parameters of ZalandoProduct (GET / POST /v2/zalando/product).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ZalandoProductParams struct {
+	// Zalando product URL ending in .html. The shop and the currency follow the host.
+	Query string `json:"query" api:"query,required"`
+	// Return the page HTML instead of the parsed product. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ZalandoProductParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 5)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
+// ZalandoSearchParams holds the parameters of ZalandoSearch (GET / POST /v2/zalando/search).
+// Required fields are plain values; optional fields are pointers (use piloterr.String, piloterr.Float, piloterr.Bool) or nil slices and maps.
+type ZalandoSearchParams struct {
+	// Keyword or Zalando catalogue URL. A keyword is searched on the region shop. A full URL keeps its host. .co.uk /catalogue/ is read as /catalog/.
+	Query string `json:"query" api:"query,required"`
+	// Host suffix of the Zalando shop. A keyword opens www.zalando.{region} on that shop's catalogue path. A full URL keeps its host. One of at, be, bg, ch, co.uk, cz, de, dk, ee, es, fi, fr, gr, hr, hu, ie, it, lt, lu, lv, nl, no, pl, pt, ro, se, si, sk. Default: "fr".
+	Region *string `json:"region" api:"region"`
+	// Page number, starting at 1. Sent as p.
+	Page *float64 `json:"page" api:"page"`
+	// Return the page HTML instead of the parsed results. Default: false.
+	ReturnPageSource *bool `json:"return_page_source" api:"return_page_source"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *ZalandoSearchParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 7)
+	if p.Query != "" {
+		values = append(values, param{"query", p.Query})
+	}
+	if p.Region != nil {
+		values = append(values, param{"region", *p.Region})
+	}
+	if p.Page != nil {
+		values = append(values, param{"page", *p.Page})
+	}
+	if p.ReturnPageSource != nil {
+		values = append(values, param{"return_page_source", *p.ReturnPageSource})
 	}
 	if p.Fields != nil {
 		values = append(values, param{"fields", *p.Fields})
